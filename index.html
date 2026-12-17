@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F6F3A">
+<title>OEE Tracker · บันทึกการผลิต ABS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe7e1,#070d09);--app:light-dark(#f2f5f3,#0c1510);--card:light-dark(#ffffff,#16221b);--ink:light-dark(#10231a,#e6efe8);--mut:light-dark(#617066,#94a79a);--line:light-dark(#e1e8e3,#26352b);--soft:light-dark(#eaf1ec,#1c2a21);--brand:#1F6F3A;--brand-l:light-dark(#1F6F3A,#5cc283);--deep:#0e3320;--a:#1A5FB4;--p:#C65D00;--q:#1E8E3E;--bad:#D93025;--warn:#E37400;--sh:0 1px 2px rgba(10,30,18,.05),0 6px 16px rgba(10,30,18,.06)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .12s,background-color .2s,border-color .2s,color .2s}
+button:active{transform:scale(.96)}
+:focus-visible{outline:2.5px solid var(--brand-l);outline-offset:2px}
+.stage{min-height:100%;display:flex;gap:56px;align-items:center;justify-content:center;padding:28px max(5vw,16px)}
+.notes{max-width:330px}
+.notes h1{font-size:38px;line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+.notes p{margin:0 0 12px;color:var(--mut);font-size:16px}
+.notes table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;background:var(--card);border-radius:12px;overflow:hidden}
+.notes td,.notes th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.notes .f{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px}
+.phone{width:390px;height:min(844px,calc(100svh - 56px));min-height:660px;border-radius:52px;background:#0b0b0b;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.28);flex:none}
+.scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--app);isolation:isolate}
+.sb{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:14px 30px 0;font-size:14px;font-weight:600;color:#fff;pointer-events:none;transition:color .3s}
+.sb.dark{color:var(--ink)}
+.sb .isl{position:absolute;left:50%;top:10px;width:110px;height:30px;margin-left:-55px;background:#000;border-radius:20px}
+#main{position:absolute;inset:0;overflow-y:auto;padding-bottom:110px;scroll-behavior:smooth}
+.view{animation:vin .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+.band{background:linear-gradient(160deg,#23824a,var(--deep));color:#fff;padding:52px 20px 70px;border-radius:0 0 28px 28px}
+.hi{display:flex;justify-content:space-between;align-items:center}
+.hi small{opacity:.75;font-size:14px}
+.hi h1{margin:0;font-size:26px;line-height:1.2}
+.av{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-weight:700;font-size:17px}
+.now{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7CF0A5;box-shadow:0 0 0 0 rgba(124,240,165,.7);animation:pulse 2s infinite}
+.dot.off{background:#ffb4ab;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(124,240,165,0)}100%{box-shadow:0 0 0 0 rgba(124,240,165,0)}}
+.pad{padding:0 16px}
+.ttl{padding:56px 20px 8px}
+.ttl h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.01em}
+.ttl small{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h3{margin:0 0 10px;font-size:16px}
+.hc{margin-top:-52px}
+.hc .cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hc .cap b{font-size:15px}
+.hc .cap span{font-size:13px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
+.ring{position:relative;width:140px;height:140px}
+.ring svg{width:140px;height:140px;transform:rotate(-90deg)}
+.ring circle{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:34px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ring span{font-size:13px;color:var(--mut)}
+.bar{margin-bottom:10px}
+.bar .l{display:flex;justify-content:space-between;font-size:14px}
+.bar .l b{font-variant-numeric:tabular-nums}
+.tr{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:4px}
+.tr i{display:block;height:100%;width:0;border-radius:4px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.tgt{font-size:13px;color:var(--mut);margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px 10px}
+.sec h3{margin:0;font-size:17px}
+.sec small{color:var(--mut);font-size:13px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 14px;padding:2px 16px 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.lc{flex:none;width:132px;scroll-snap-align:start;text-align:left;border:2px solid transparent;background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.lc.on{border-color:var(--brand-l)}
+.lc .lt{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.lc .st{width:10px;height:10px;border-radius:50%}
+.lc .lv{font-size:24px;font-weight:700;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.lc small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.row:last-child{border-bottom:0}
+.row .m{flex:1}
+.row .m div{font-weight:600}
+.row .m small{color:var(--mut);font-size:13px}
+.lb{flex:none;width:52px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1.1;text-align:center;color:var(--brand-l)}
+.pill{border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:4px;background:color-mix(in srgb,var(--p) 18%,transparent);color:var(--p);vertical-align:1px}
+.loss{display:grid;grid-template-columns:7.2em 1fr auto;gap:10px;align-items:center;font-size:14px;margin-bottom:9px}
+.loss .tr{height:12px;margin:0}
+.loss .tr i{background:var(--bad)}
+.loss b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--card);border-radius:999px;padding:8px 15px;min-height:40px;font-size:14px;box-shadow:var(--sh)}
+.chip.on{background:var(--brand);color:#fff}
+.segc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:14px}
+.segc button{border:0;background:none;border-radius:9px;min-height:36px;font-size:14px}
+.segc button.on{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dh{position:sticky;top:0;z-index:2;background:var(--app);padding:10px 4px 6px;font-size:14px;font-weight:600;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:22px 0}
+.sample{font-size:12px;color:var(--mut);text-align:center;margin:4px 0 10px}
+.pend{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.pend b{color:var(--warn)}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 8px calc(14px + env(safe-area-inset-bottom,0px))}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mut);min-height:52px;justify-content:center}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:var(--brand-l);font-weight:600}
+.tabs .fab{position:relative;top:-14px}
+.tabs .fab span{width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#2a9a58,var(--brand));display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(31,111,58,.45)}
+.tabs .fab svg{width:28px;height:28px}
+.trend{display:flex;align-items:flex-end;gap:8px;height:160px;border-bottom:1px solid var(--line);position:relative;margin-top:22px}
+.trend .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.trend .c i{display:block;width:100%;max-width:28px;height:0;border-radius:6px 6px 2px 2px;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.trend .c b{font-size:12px;font-variant-numeric:tabular-nums}
+.trend .g{position:absolute;left:0;right:0;border-top:1.5px dashed var(--q)}
+.trend .g span{position:absolute;right:0;top:-20px;font-size:12px;color:var(--q);background:var(--card);padding:0 4px}
+.days{display:flex;gap:8px;font-size:12px;color:var(--mut);margin-top:4px}
+.days span{flex:1;text-align:center}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmp div{background:var(--soft);border-radius:14px;padding:12px}
+.cmp small{color:var(--mut);font-size:13px;display:block}
+.cmp b{font-size:26px;font-variant-numeric:tabular-nums}
+.prof{text-align:center;padding:8px 0 4px}
+.prof .big{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(160deg,#2a9a58,var(--deep));color:#fff;display:grid;place-items:center;font-size:32px;font-weight:700}
+.prof h2{margin:0;font-size:22px}
+.prof small{color:var(--mut)}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;gap:10px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mut)}
+.btn{display:block;width:100%;border:0;border-radius:14px;min-height:50px;font-weight:700;font-size:16px;background:var(--soft)}
+.btn.red{color:var(--bad)}
+.btn.pri{background:var(--brand);color:#fff}
+.btn:disabled{opacity:.5}
+/* login */
+.login{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:linear-gradient(170deg,#23824a 0%,var(--deep) 55%,#071a10 100%);color:#fff;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .5s}
+.login.out{transform:translateY(-100%);opacity:.6;pointer-events:none}
+.lg-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px 10px;text-align:center}
+.logo{width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.14);display:grid;place-items:center;margin-bottom:14px}
+.lg-top h1{margin:0;font-size:30px;line-height:1.1}
+.lg-top p{margin:6px 0 0;opacity:.75;font-size:14px}
+.lg-box{padding:0 28px calc(26px + env(safe-area-inset-bottom,0px))}
+.lg-l{text-align:center;margin:0 0 12px;font-size:15px;opacity:.85}
+.pins{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:300px;margin:0 auto}
+.pins i{height:52px;border-radius:12px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700;transition:border-color .2s,background-color .2s}
+.pins i.f{border-color:#7CF0A5;background:rgba(124,240,165,.12)}
+.pins.bad i{border-color:#ff8a80;background:rgba(255,80,60,.15)}
+.pins.bad{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lg-msg{text-align:center;min-height:24px;margin:10px 0 6px;font-size:14px}
+.lg-msg.e{color:#ffb4ab}
+.lg-msg button{border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:10px;padding:4px 12px;margin-left:6px;min-height:36px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
+.keys button{height:clamp(48px,7svh,60px);border:0;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-size:24px;font-weight:600}
+.keys button:active{background:rgba(255,255,255,.25)}
+.keys .s{font-size:15px;background:none}
+.lg-go{display:block;width:100%;max-width:300px;margin:14px auto 0;min-height:52px;border:0;border-radius:16px;background:#fff;color:var(--deep);font-weight:700;font-size:17px}
+.lg-go:disabled{opacity:.35}
+.lg-hint{text-align:center;font-size:12.5px;opacity:.65;margin:10px 0 0}
+/* entry modal + sheets */
+.modal{position:absolute;inset:0;z-index:15;background:var(--app);transform:translateY(100%);transition:transform .42s cubic-bezier(.2,.85,.2,1);display:flex;flex-direction:column}
+.modal.open{transform:none}
+.mh{padding:50px 16px 10px;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;background:var(--card);border-bottom:1px solid var(--line)}
+.mh h2{margin:0;font-size:17px;text-align:center}
+.mh button{border:0;background:none;color:var(--brand-l);font-size:15px;text-align:left;min-height:44px}
+.prog{height:4px;background:var(--soft);position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;background:var(--brand-l);transition:width .35s}
+.mb{flex:1;overflow-y:auto;padding:14px 16px 170px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--mut);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px;transition:background-color .25s,color .25s}
+.num.ok{background:var(--q);color:#fff}
+.step>div{flex:1}
+.step h3{margin:2px 0 10px}
+.seg{display:grid;gap:8px}
+.seg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sub{font-size:13px;color:var(--mut);margin:14px 0 6px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:50px;font-size:14px;line-height:1.25;padding:6px 4px}
+.seg button small{display:block;color:var(--mut);font-size:12px}
+.seg button.on{border-color:var(--brand-l);background:color-mix(in srgb,var(--brand) 12%,var(--card));font-weight:700}
+.sum{font-size:13px;color:var(--mut);margin-top:8px}
+.sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label.in{display:block;font-size:13px;color:var(--mut)}
+label.in input{display:block;width:100%;margin-top:4px;font-size:18px;font-weight:600;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--app);min-height:50px;font-variant-numeric:tabular-nums}
+label.in input:focus{outline:none;border-color:var(--brand-l)}
+label.in.err input{border-color:var(--bad)}
+.stp{display:flex;align-items:center;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;background:var(--app);overflow:hidden}
+.stp button{width:46px;height:48px;border:0;background:none;font-size:22px;color:var(--brand-l)}
+.stp input{flex:1;width:100%;border:0;background:none;text-align:center;font-size:18px;font-weight:600;min-height:48px;font-variant-numeric:tabular-nums}
+.stp input:focus{outline:none}
+.dt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dt button{border:1px dashed var(--line);background:none;border-radius:10px;padding:6px 10px;min-height:40px;font-size:13.5px}
+.dl{display:grid;grid-template-columns:1fr 150px 36px;align-items:center;gap:6px;margin-bottom:8px;font-size:14px;animation:vin .25s}
+.dl .stp{margin:0;background:color-mix(in srgb,var(--bad) 6%,var(--card))}
+.dl .stp button{width:38px;height:40px}
+.dl .stp input{min-height:40px;font-size:16px}
+.dl .x{border:0;background:none;color:var(--bad);font-size:22px;height:40px}
+.live{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--deep);color:#fff;border-radius:20px;padding:12px 12px 12px 16px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.live .lr{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.live .o{font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.live .o small{display:block;font-size:12px;font-weight:400;opacity:.7}
+.live .apq{display:flex;gap:10px;font-size:13px;flex-wrap:wrap}
+.live .apq b{font-variant-numeric:tabular-nums}
+.live .sv{background:#2ea25a;color:#fff;border:0;border-radius:14px;padding:0 18px;min-height:48px;font-weight:700}
+.live .sv:disabled{background:#4d5c52;opacity:.8}
+.live .ms{font-size:12.5px;margin-top:8px;color:#ffd2a6}
+.live .ms:empty{display:none}
+.live .ms.e{color:#ffb4ab;font-weight:600}
+.sheet{position:absolute;inset:0;z-index:25;background:rgba(0,0,0,0);display:flex;align-items:flex-end;transition:background-color .3s}
+.sheet.open{background:rgba(0,0,0,.42)}
+.sheet .in2{background:var(--card);width:100%;border-radius:26px 26px 0 0;padding:10px 18px calc(26px + env(safe-area-inset-bottom,0px));max-height:88%;overflow-y:auto;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.85,.2,1)}
+.sheet.open .in2{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.calc{font-size:13px;color:var(--mut);line-height:1.8}
+.calc b{color:var(--ink);font-variant-numeric:tabular-nums}
+.toast{position:absolute;left:16px;right:16px;top:52px;z-index:40;background:var(--q);color:#fff;border-radius:16px;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:tin .4s cubic-bezier(.2,.85,.2,1)}
+.toast.warn{background:var(--warn)}
+.toast.err{background:var(--bad)}
+.toast.hide{transition:transform .3s,opacity .3s;transform:translateY(-20px);opacity:0}
+@keyframes tin{from{transform:translateY(-40px);opacity:0}}
+@media(max-width:860px){.notes{display:none}.stage{padding:0}.phone{width:100%;height:100svh;min-height:0;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}.sb{display:none}.band{padding-top:calc(22px + env(safe-area-inset-top,0px))}.ttl{padding-top:calc(24px + env(safe-area-inset-top,0px))}.mh{padding-top:calc(10px + env(safe-area-inset-top,0px))}.lg-top{padding-top:calc(30px + env(safe-area-inset-top,0px))}.toast{top:calc(12px + env(safe-area-inset-top,0px))}.pad,.ttl,.band,.mb{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+@media(max-width:370px){.hero{grid-template-columns:1fr;justify-items:center}.dl{grid-template-columns:1fr 130px 32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="notes">
+    <h1>บันทึกการผลิต ดู OEE ทันที</h1>
+    <p>สำหรับพนักงานหน้าไลน์ ABS เข้าด้วยรหัสพนักงาน บันทึกยอดต่อ Cell ต่อกะ ข้อมูลเก็บใน Google Sheets และทุกเครื่องเห็นข้อมูลชุดเดียวกัน</p>
+    <table><tr><th>กะ</th><th>เวลาปกติ</th><th>OT</th></tr><tr><td>A</td><td>08:00–17:00</td><td>17:30–20:00</td></tr><tr><td>B</td><td>20:00–05:00</td><td>05:30–08:00</td></tr></table>
+    <div class="f"><b>OEE = A × P × Q</b><br>A = เวลาเดินจริง ÷ เวลาตามแผน<br>P = (Cycle time × ยอดผลิต) ÷ เวลาเดินจริง<br>Q = ของดี ÷ ยอดผลิต<br><br>ไลน์, รหัส, C/T และเป้าหมาย อ่านจากแท็บ Master และ Targets ในชีต</div>
+  </div>
+  <div class="phone"><div class="scr" id="scr">
+    <div class="sb" id="sb"><span id="clock">08:30</span><i class="isl"></i><span>5G ▮▮▮</span></div>
+
+    <section class="login" id="login" aria-label="เข้าสู่ระบบ">
+      <div class="lg-top">
+        <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="14" stroke-opacity=".35"/><path d="M20 6a14 14 0 0 1 13.3 18.3"/><path d="M13 25v-5M18 25v-9M23 25v-6M28 25v-3" stroke="#7CF0A5"/></svg></div>
+        <h1>OEE Tracker</h1>
+        <p>บันทึกการผลิต ไลน์ ABS</p>
+      </div>
+      <div class="lg-box">
+        <p class="lg-l">กรอกรหัสพนักงาน 6 หลัก</p>
+        <div class="pins" id="pins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lg-msg" id="lgMsg" aria-live="polite"></div>
+        <div class="keys" id="keys">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button data-key="c" class="s">ล้าง</button><button data-key="0">0</button><button data-key="b" class="s" aria-label="ลบ">⌫</button>
+        </div>
+        <button class="lg-go" id="lgGo" disabled>เข้าสู่ระบบ</button>
+        <p class="lg-hint">ใช้รหัสพนักงานที่ลงทะเบียนในระบบ</p>
+      </div>
+    </section>
+
+    <div id="main"></div>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าหลัก</button>
+      <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>ประวัติ</button>
+      <button class="fab" data-open="1" aria-label="บันทึกการผลิต"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <button data-tab="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>รายงาน</button>
+      <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>โปรไฟล์</button>
+    </nav>
+
+    <section class="modal" id="entry" aria-label="บันทึกการผลิต">
+      <div class="mh"><button id="cancel">ยกเลิก</button><h2>บันทึกการผลิต</h2><span></span></div>
+      <div class="prog"><i id="prog" style="width:0"></i></div>
+      <div class="mb" id="form"></div>
+      <div class="live" id="live"></div>
+    </section>
+  </div></div>
+</div>
+<script>
+{
+/* ---------- การเชื่อมต่อฐานข้อมูล ---------- */
+const API='https://script.google.com/macros/s/AKfycbzIHeavLyKFU-iK3194zwgd4UY7AeQHeCV0lfUBiFr8nhwHlWoEhj7A3vo_7KbEVEWL0Q/exec';
+const REFRESH_MS=60000;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
+
+async function api(action,payload={},timeout=25000){
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),timeout);
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload}),signal:ctl.signal,redirect:'follow'});
+    const j=await res.json();
+    if(!j.ok){const e=new Error(j.error||'เกิดข้อผิดพลาด');e.server=true;throw e;}
+    return j.data;
+  }finally{clearTimeout(tm);}
+}
+
+let LINES=[],RS=[],TGT={A:.9582,P:.89,Q:.985,O:.84};
+const SH={A:{t:'08:00–17:00',ot:'17:30–20:00'},B:{t:'20:00–05:00',ot:'05:30–08:00'}};
+const shOf=s=>SH[s]||{t:'',ot:''};
+function applyConfig(cfg){
+  const m={};
+  (cfg.master||[]).forEach(x=>{
+    const L=m[x.line]||(m[x.line]={id:x.line,ct:x.ct,jc:x.jobChange,cells:[],models:{}});
+    if(!L.cells.includes(x.cell))L.cells.push(x.cell);
+    const arr=L.models[x.model]||(L.models[x.model]=[]);
+    if(!arr.some(p=>p[0]===x.item))arr.push([x.item,x.ct]);
+  });
+  LINES=Object.values(m).sort((a,b)=>a.id.localeCompare(b.id));LINES.forEach(L=>L.cells.sort());
+  RS=cfg.downtimeCategories||[];
+  const t=cfg.targets||{};TGT={A:+t.A||0,P:+t.P||0,Q:+t.Q||0,O:+t.OEE||0};
+  ls.set('oee_cfg',cfg);
+}
+
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const MTH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const thd=k=>{const[y,m,d]=String(k).split('-').map(Number);return d&&m?d+' '+MTH[m-1]:esc(k)};
+function nowInfo(){const d=new Date(),m=d.getHours()*60+d.getMinutes();let s,ph;
+  if(m>=480&&m<1020){s='A';ph='เวลาปกติ'}else if(m>=1020&&m<1050){s='A';ph='พักก่อน OT'}else if(m>=1050&&m<1200){s='A';ph='ช่วง OT'}
+  else if(m>=1200||m<300){s='B';ph='เวลาปกติ'}else if(m<330){s='B';ph='พักก่อน OT'}else{s='B';ph='ช่วง OT'}
+  const pd=new Date(d);if(m<480)pd.setDate(pd.getDate()-1);
+  return {s,ph,ot:ph==='ช่วง OT',date:dkey(pd),range:ph==='ช่วง OT'?SH[s].ot:SH[s].t};}
+let NOW=nowInfo(),today=NOW.date;
+const ago=n=>{const[y,m,d]=today.split('-').map(Number);return dkey(new Date(y,m-1,d-n));};
+const h2=h=>(+h||0).toFixed(2);
+function calc(r){const plan=Math.max(0,Math.round((+r.hrs||0)*60));const down=(r.downs||[]).reduce((s,x)=>s+(+x.m||0),0);const run=Math.max(0,plan-down);
+  const A=plan?run/plan:0,P=run?(r.ct*r.total/60)/run:0,Q=r.total?(r.total-r.ng)/r.total:0;return {plan,down,run,A,P,Q,O:A*Math.min(P,1)*Q};}
+const pc=x=>((+x||0)*100).toFixed(1)+'%';
+const col=o=>o>=TGT.O?'var(--q)':o>=.65?'var(--warn)':'var(--bad)';
+
+let recs=[],lastSync=null,netOk=true,syncing=false,saving=false,srvErr='';
+const ename=r=>r.empName||r.emp||'';
+const LB=id=>LINES.find(l=>l.id===id);
+const mdl=r=>r.model?r.model+'-'+r.item:'';
+const ctOf=(id,m,it)=>{const L=LB(id),p=L&&L.models&&L.models[m]&&L.models[m].find(x=>x[0]===it);return p?p[1]:(L?L.ct:0);};
+const planOf=r=>r.ct?Math.round(calc(r).plan*60/r.ct*TGT.P):0;
+const jcHint=d=>{const L=LB(d.line);return L&&L.jc?`<div class="sum" style="margin:0 0 10px">Job Change มาตรฐาน ${esc(L.jc)}</div>`:'';};
+const lnm=r=>r.line+(r.cell?' · Cell '+r.cell:'');
+function agg(list){if(!list.length)return null;let plan=0,run=0,ideal=0,tot=0,good=0;
+  list.forEach(r=>{const c=calc(r);plan+=c.plan;run+=c.run;ideal+=r.ct*r.total/60;tot+=r.total;good+=r.total-r.ng});
+  const A=plan?run/plan:0,P=run?Math.min(ideal/run,1):0,Q=tot?good/tot:0;return {A,P,Q,O:A*P*Q,tot,ng:tot-good,down:plan-run,n:list.length};}
+function lossOf(list){const m={};list.forEach(r=>(r.downs||[]).forEach(d=>m[d.r]=(m[d.r]||0)+(+d.m||0)));return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
+const byKey=(list,fn)=>{const m={};list.forEach(r=>{const k=fn(r);if(k)(m[k]=m[k]||[]).push(r)});return Object.entries(m).map(([k,v])=>[k,agg(v)]).sort((a,b)=>a[0].localeCompare(b[0]));};
+const cellHTML=list=>{const x=byKey(list,r=>r.cell);if(!x.length)return'';return `<div class="card"><h3>เทียบ Cell</h3><div class="cmp">${x.map(([k,a])=>`<div><small>Cell ${esc(k)} · ${a.tot.toLocaleString()} ชิ้น</small><b style="color:${col(a.O)}">${pc(a.O)}</b></div>`).join('')}</div></div>`;};
+const modelHTML=list=>{const x=byKey(list,mdl);if(!x.length)return'';return `<div class="card"><h3>OEE แยกตาม Model-รหัส</h3>${x.map(([k,a])=>`<div class="loss"><span>${esc(k)}</span><div class="tr"><i data-w="${a.O*100}" style="background:${col(a.O)}"></i></div><b>${pc(a.O)}</b></div>`).join('')}</div>`;};
+const planHTML=list=>{if(!list.length)return'';const pl=list.reduce((s,r)=>s+planOf(r),0),fg=list.reduce((s,r)=>s+r.total,0),df=fg-pl;return `<div class="kpis"><div class="kpi"><small>แผน (ชิ้น)</small><b>${pl.toLocaleString()}</b></div><div class="kpi"><small>ผลิตได้</small><b>${fg.toLocaleString()}</b></div><div class="kpi"><small>ต่างจากแผน</small><b style="color:${df>=0?'var(--q)':'var(--bad)'}">${df>0?'+':''}${df.toLocaleString()}</b></div></div>`;};
+let user=null,tab='home',fl='ALL',fs='ALL',fc='ALL',draft=null;
+
+/* ---------- คิวรายการที่ยังส่งไม่ได้ ---------- */
+const qGet=()=>ls.get('oee_queue',[]);
+const qSet=q=>ls.set('oee_queue',q);
+let flushing=false;
+async function flush(manual){
+  if(flushing)return;const q=qGet();if(!q.length)return;flushing=true;
+  const rest=[];let sent=0,netFail=false;
+  for(const it of q){
+    if(netFail){rest.push(it);continue;}
+    try{await api('saveRecord',{empId:it.empId,record:it.record});sent++;}
+    catch(e){
+      if(!e.server){netFail=true;rest.push(it);}
+      else if(/บันทึกแล้ว/.test(e.message)){sent++;}
+      else toast('รายการค้างส่งถูกปฏิเสธ: '+e.message,'err',5000);
+    }
+  }
+  qSet(rest);flushing=false;
+  if(sent){toast('ส่งรายการที่ค้างแล้ว '+sent+' รายการ');await loadRecs();}
+  else if(manual&&netFail)toast('ยังเชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง','warn');
+  if(user)render(false);
+}
+
+/* ---------- โหลดข้อมูล ---------- */
+async function loadRecs(){
+  if(syncing)return;syncing=true;
+  try{recs=await api('getRecords',{days:8});lastSync=new Date();netOk=true;}
+  catch(e){netOk=false;}
+  finally{syncing=false;}
+  NOW=nowInfo();today=NOW.date;
+  if(user)render(false);
+}
+
+/* ---------- pieces ---------- */
+const ring=o=>{const C=2*Math.PI*58;return `<div class="ring"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="70" cy="70" r="58" fill="none" stroke="${col(o)}" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 ${C}" data-dash="${C*o} ${C}"/></svg><div class="v"><b data-count="${(o*100).toFixed(1)}">0.0</b><span>% OEE</span></div></div>`;};
+const bars=a=>[['A','Availability',a.A,'var(--a)'],['P','Performance',a.P,'var(--p)'],['Q','Quality',a.Q,'var(--q)']].map(([k,n,v,c])=>`<div class="bar"><div class="l"><span>${k} · ${n}</span><b>${pc(v)}</b></div><div class="tr"><i data-w="${v*100}" style="background:${c}"></i></div></div>`).join('');
+const lossHTML=L=>{const mx=L.length?L[0][1]:1;return L.length?L.map(([k,v])=>`<div class="loss"><span>${esc(k)}</span><div class="tr"><i data-w="${v/mx*100}"></i></div><b>${v} นาที</b></div>`).join(''):'<div class="empty">ไม่มี Downtime</div>';};
+const rowHTML=r=>{const c=calc(r);const p=String(r.line).split('-');return `<button class="row" data-id="${esc(r.id)}"><span class="lb">${esc(p[0])}<br>${esc(p[1]||'')}</span><span class="m"><div>${esc(lnm(r))} · กะ ${esc(r.sh)}${r.ot?'<span class="tag">OT</span>':''}</div><small>${r.model?esc(mdl(r))+' · ':''}${esc(ename(r))} · ${r.total.toLocaleString()} ชิ้น · NG ${r.ng}</small></span><span class="pill" style="background:${col(c.O)}">${pc(c.O)}</span></button>`;};
+const lineChips=()=>`<div class="chips">${[['ALL','ทุกไลน์'],...LINES.map(l=>[l.id,l.id])].map(([k,n])=>`<button class="chip${fl===k?' on':''}" data-fl="${esc(k)}">${esc(n)}</button>`).join('')}</div>`;
+const cellSeg=()=>{const L=LB(fl);if(fl!=='ALL'&&!(L&&L.cells))return'';return `<div class="segc">${[['ALL','ทุก Cell'],['A','Cell A'],['B','Cell B']].map(([k,n])=>`<button class="${fc===k?'on':''}" data-fc="${k}">${n}</button>`).join('')}</div>`;};
+const shiftSeg=()=>cellSeg()+`<div class="segc">${[['ALL','ทุกกะ'],['A','กะ A'],['B','กะ B']].map(([k,n])=>`<button class="${fs===k?'on':''}" data-fs="${k}">${n}</button>`).join('')}</div>`;
+const F=l=>l.filter(r=>(fl==='ALL'||r.line===fl)&&(fs==='ALL'||r.sh===fs)&&(fc==='ALL'||r.cell===fc));
+const pendHTML=()=>{const n=qGet().length;return n?`<button class="pend" data-flush="1"><span style="flex:1"><b>รอส่ง ${n} รายการ</b><br>บันทึกไว้ในเครื่องนี้ จะส่งอัตโนมัติเมื่อเชื่อมต่อได้</span><span>ส่งเลย</span></button>`:'';};
+const syncLine=()=>`<div class="sample">${netOk?'ข้อมูลจาก Google Sheets':'ออฟไลน์ แสดงข้อมูลล่าสุดที่โหลดไว้'}${lastSync?' · อัปเดต '+hm(lastSync):''} · <button data-sync="1" style="border:0;background:none;color:var(--brand-l);font-size:12px;padding:6px">${syncing?'กำลังโหลด…':'โหลดใหม่'}</button></div>`;
+
+/* ---------- screens ---------- */
+function home(){
+  const T=recs.filter(r=>r.date===today);const L=T.filter(r=>fl==='ALL'||r.line===fl);const a=agg(L);
+  let h=`<div class="band"><div class="hi"><div><small>สวัสดี</small><h1>คุณ${esc(user.n.split(' ')[0])}</h1></div><button class="av" data-tab="me" aria-label="โปรไฟล์">${esc(user.n[0]||'?')}</button></div><div class="now"><span class="dot${netOk?'':' off'}"></span>กะ ${NOW.s} · ${NOW.ph} · ${NOW.range}</div></div><div class="pad">`;
+  h+=`<div class="card hc"><div class="cap"><b>OEE วันนี้ · ${fl==='ALL'?'ทุกไลน์':esc(fl)}</b><span>${thd(today)}</span></div>`;
+  h+=a?`<div class="hero">${ring(a.O)}<div>${bars(a)}</div></div><div class="tgt"><span>เป้า 2026 · A ${pc(TGT.A)} · P ${pc(TGT.P)} · Q ${pc(TGT.Q)} · OEE ${pc(TGT.O)}</span><b style="color:${col(a.O)}">${a.O>=TGT.O?'ผ่านเป้า':'ต่ำกว่าเป้า '+((TGT.O-a.O)*100).toFixed(1)+' จุด'}</b></div>`:`<div class="empty">${lastSync||!netOk?'ยังไม่มีบันทึกวันนี้':'กำลังโหลดข้อมูล…'}<br><br><button class="btn pri" data-open="1">+ บันทึกการผลิต</button></div>`;
+  h+=`</div>${pendHTML()}<div class="sec"><h3>ไลน์การผลิต</h3><small>แตะเพื่อดูทีละไลน์</small></div><div class="strip">`;
+  h+=LINES.map(l=>{const x=agg(T.filter(r=>r.line===l.id));return `<button class="lc${fl===l.id?' on':''}" data-fl="${esc(fl===l.id?'ALL':l.id)}"><div class="lt">${esc(l.id)}<i class="st" style="background:${x?col(x.O):'var(--line)'}"></i></div><div class="lv">${x?pc(x.O):'–'}</div><div class="tr"><i data-w="${x?x.O*100:0}" style="background:${x?col(x.O):'none'}"></i></div><small>${x?x.n+' รายการ · '+x.tot.toLocaleString()+' ชิ้น':'ยังไม่บันทึก'}</small></button>`;}).join('')+`</div>`;
+  if(a){h+=`<div class="kpis"><div class="kpi"><small>ผลิตได้</small><b>${a.tot.toLocaleString()}</b></div><div class="kpi"><small>ของเสีย</small><b style="color:var(--bad)">${a.ng.toLocaleString()}</b></div><div class="kpi"><small>เครื่องหยุด</small><b>${a.down} น.</b></div></div>`;
+    h+=(fl!=='ALL'?cellHTML(L):'')+`<div class="card"><h3>สาเหตุเครื่องหยุดวันนี้</h3>${lossHTML(lossOf(L).slice(0,4))}</div><div class="card"><h3>บันทึกวันนี้</h3>${L.map(rowHTML).join('')}</div>`;}
+  return h+syncLine()+`</div>`;
+}
+function hist(){
+  const L=F(recs).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.sh.localeCompare(a.sh));
+  let h=`<div class="ttl"><h1>ประวัติ</h1><small>แตะรายการเพื่อดูรายละเอียดการคำนวณ</small></div><div class="pad">${lineChips()}${shiftSeg()}`;
+  if(!L.length)return h+'<div class="card empty">ไม่มีข้อมูลตามตัวกรอง</div>'+syncLine()+'</div>';
+  const days=[...new Set(L.map(r=>r.date))];
+  return h+days.map(d=>{const g=L.filter(r=>r.date===d),a=agg(g);return `<div class="dh">${thd(d)}${d===today?' · วันนี้':''} · เฉลี่ย ${pc(a.O)}</div><div class="card" style="padding:4px 14px">${g.map(rowHTML).join('')}</div>`;}).join('')+syncLine()+'</div>';
+}
+function rep(){
+  const days=[6,5,4,3,2,1,0].map(ago);const W=F(recs.filter(r=>days.includes(r.date)));const a=agg(W);
+  let h=`<div class="ttl"><h1>รายงาน</h1><small>7 วันล่าสุด · ${thd(days[0])} – ${thd(today)}</small></div><div class="pad">${lineChips()}${shiftSeg()}`;
+  if(!a)return h+'<div class="card empty">ไม่มีข้อมูลตามตัวกรอง</div>'+syncLine()+'</div>';
+  const vals=days.map(k=>agg(W.filter(r=>r.date===k)));
+  h+=`<div class="card"><h3>OEE รายวัน</h3><div class="trend"><div class="g" style="bottom:${TGT.O*100}%"><span>เป้า ${pc(TGT.O)}</span></div>${vals.map(v=>`<div class="c"><b>${v?(v.O*100).toFixed(0):'–'}</b><i data-h="${v?v.O*100:0}" style="background:${v?col(v.O):'none'}"></i></div>`).join('')}</div><div class="days">${days.map(k=>`<span>${k.slice(8)*1}</span>`).join('')}</div></div>`;
+  const weak=[['Availability (A)',a.A],['Performance (P)',a.P],['Quality (Q)',a.Q]].sort((x,y)=>x[1]-y[1])[0][0];
+  h+=`<div class="card"><h3>เฉลี่ย 7 วัน · OEE ${pc(a.O)}</h3>${bars(a)}<div class="tgt"><span>ตัวที่ฉุด OEE มากที่สุด</span><b>${weak}</b></div></div>`;
+  h+=planHTML(W)+cellHTML(W)+modelHTML(W);
+  if(fs==='ALL'){const A=agg(W.filter(r=>r.sh==='A')),B=agg(W.filter(r=>r.sh==='B'));
+    h+=`<div class="card"><h3>เทียบกะ</h3><div class="cmp"><div><small>กะ A · ${SH.A.t}</small><b style="color:${A?col(A.O):'inherit'}">${A?pc(A.O):'–'}</b></div><div><small>กะ B · ${SH.B.t}</small><b style="color:${B?col(B.O):'inherit'}">${B?pc(B.O):'–'}</b></div></div></div>`;}
+  return h+`<div class="card"><h3>Pareto เครื่องหยุด (นาที)</h3>${lossHTML(lossOf(W))}</div>`+syncLine()+`</div>`;
+}
+function me(){
+  const mine=recs.filter(r=>r.emp===user.id);const a=agg(mine);
+  return `<div class="ttl"><h1>โปรไฟล์</h1></div><div class="pad"><div class="card prof"><div class="big">${esc(user.n[0]||'?')}</div><h2>${esc(user.n)}</h2><small>${esc(user.r)}</small></div>
+  <div class="card" style="padding:4px 16px"><div class="kv"><span>รหัสพนักงาน</span><b>${esc(user.id)}</b></div><div class="kv"><span>กะตอนนี้</span><b>กะ ${NOW.s} · ${NOW.range}</b></div><div class="kv"><span>กะที่ทำ (7 วัน)</span><b>A ${mine.filter(r=>r.sh==='A').length} · B ${mine.filter(r=>r.sh==='B').length} ครั้ง</b></div><div class="kv"><span>บันทึกของฉัน (7 วัน)</span><b>${mine.length} รายการ</b></div><div class="kv"><span>OEE เฉลี่ยที่บันทึก</span><b>${a?pc(a.O):'–'}</b></div><div class="kv"><span>รอส่ง</span><b>${qGet().length} รายการ</b></div></div>
+  ${mine.length?`<div class="card" style="padding:4px 14px">${mine.slice(-3).reverse().map(rowHTML).join('')}</div>`:''}
+  <button class="btn red" data-logout="1">ออกจากระบบ</button></div>`;
+}
+function animateIn(root){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    root.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');
+    root.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');
+    root.querySelectorAll('[data-dash]').forEach(e=>e.setAttribute('stroke-dasharray',e.dataset.dash));
+    root.querySelectorAll('[data-count]').forEach(e=>{const to=+e.dataset.count,t0=performance.now();
+      const st=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-(1-k)**3);e.textContent=v.toFixed(1);if(k<1)requestAnimationFrame(st);};requestAnimationFrame(st);});
+  }));
+}
+function render(fresh){
+  if(!user)return;
+  const m=$('#main');const y=m.scrollTop;
+  m.innerHTML=`<div class="${fresh?'view':''}">${({home,hist,rep,me})[tab]()}</div>`;
+  m.scrollTop=fresh?0:y;
+  $$('#tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  $('#sb').classList.toggle('dark',tab!=='home');
+  animateIn(m);
+}
+function go(t){if(t===tab){$('#main').scrollTop=0;return;}tab=t;render(true);}
+
+/* ---------- login ---------- */
+let pin='',pend=null,ready=false,busy=false;
+function setMsg(t,err,retry){const m=$('#lgMsg');m.className='lg-msg'+(err?' e':'');m.textContent=t;
+  if(retry){const b=document.createElement('button');b.textContent='ลองใหม่';b.dataset.retry='1';m.append(b);}}
+function pinShow(){$$('#pins i').forEach((e,i)=>{e.textContent=pin[i]||'';e.classList.toggle('f',i<pin.length)});$('#lgGo').disabled=!pend;}
+async function verify(){
+  busy=true;setMsg('กำลังตรวจสอบรหัส…');
+  try{const e=await api('login',{empId:pin});pend={id:e.id,n:e.name,r:e.role};setMsg(pend.n+' · '+pend.r+' · เข้ากะ '+NOW.s+' ('+NOW.range+')');}
+  catch(err){
+    if(err.server){$('#pins').classList.add('bad');setMsg('ไม่พบรหัสพนักงานนี้ ลองใหม่อีกครั้ง',true);
+      setTimeout(()=>{$('#pins').classList.remove('bad');pin='';pinShow();},600);}
+    else setMsg('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',true,true);
+  }
+  busy=false;pinShow();
+}
+function key(k){if(user||busy||!ready)return;if(k==='c')pin='';else if(k==='b')pin=pin.slice(0,-1);else if(/^\d$/.test(k)&&pin.length<6)pin+=k;
+  pend=null;pinShow();if(pin.length===6)verify();else setMsg('');}
+function login(){if(!pend)return;user=pend;tab='home';fl='ALL';fs='ALL';fc='ALL';ls.set('oee_user',user);
+  render(true);$('#login').classList.add('out');setTimeout(()=>toast('ยินดีต้อนรับ คุณ'+user.n.split(' ')[0]),350);loadRecs();flush();}
+function logout(){user=null;pin='';pend=null;ls.del('oee_user');pinShow();setMsg('');$('#login').classList.remove('out');}
+
+/* ---------- entry ---------- */
+function autoPick(d){const L=LB(d.line);if(!L||!L.models)return;const ms=Object.keys(L.models);if(!ms.includes(d.model)){d.model=ms.length===1?ms[0]:'';d.item='';}
+  if(d.model){const vs=L.models[d.model].map(p=>p[0]);if(!vs.includes(d.item))d.item=vs.length===1?vs[0]:'';}else d.item='';
+  if(L.cells.length===1&&!d.cell)d.cell=L.cells[0];}
+function cellPick(d){const L=LB(d.line);if(!L||!L.cells)return'';const ms=Object.keys(L.models),vs=d.model?L.models[d.model].map(p=>p[0]):[];
+  const g=n=>`style="grid-template-columns:repeat(${Math.max(n,2)},minmax(0,1fr))"`;
+  const b=(k,v,t)=>`<button data-k="${k}" data-val="${esc(v)}" class="${d[k]===v?'on':''}">${t}</button>`;
+  return `<div class="sub">Cell</div><div class="seg" ${g(L.cells.length)}>${L.cells.map(c=>b('cell',c,'Cell '+esc(c))).join('')}</div><div class="sub">Model</div><div class="seg" ${g(ms.length)}>${ms.map(m=>b('model',m,esc(m))).join('')}</div>${d.model?`<div class="sub">รหัสของ ${esc(d.model)}</div><div class="seg" ${g(vs.length)}>${vs.map(v=>b('item',v,esc(v)+'<small>C/T '+ctOf(d.line,d.model,v)+' วิ</small>')).join('')}</div>`:''}`;}
+function newDraft(){const last=ls.get('oee_last_entry',{});
+  const line=fl!=='ALL'?fl:(LB(last.line)?last.line:'');const L=LB(line);const same=!!(L&&last.line===line);
+  const d={date:today,line,cell:same?(last.cell||''):'',model:same?(last.model||''):'',item:same?(last.item||''):'',sh:NOW.s,hrs:NOW.ot?10.33:7.83,downs:[],ct:L?L.ct:'',total:'',ng:''};autoPick(d);if(d.item)d.ct=ctOf(d.line,d.model,d.item);return d;}
+function check(){const d=draft;const r={...d,hrs:+d.hrs||0,ct:+d.ct||0,total:+d.total||0,ng:+d.ng||0};r.ot=r.hrs>8;const c=calc(r);
+  const ok=[!!d.line&&!!(d.cell&&d.model&&d.item),!!d.sh,r.hrs>0&&r.hrs<=24,true,r.ct>0&&r.total>0&&r.ng>=0];const errs=[];
+  if(c.down>c.plan)errs.push('เวลาเครื่องหยุดมากกว่าเวลาตามแผน');
+  if(r.ng>r.total)errs.push('ของเสียมากกว่ายอดผลิต');
+  if(c.P>1.001)errs.push('Performance เกิน 100% ตรวจ Cycle time หรือยอดผลิต');
+  if(d.date>today)errs.push('วันที่ผลิตเป็นวันในอนาคต');
+  const dup=recs.find(x=>x.date===d.date&&x.line===d.line&&x.sh===d.sh&&(x.cell||'')===(d.cell||'')&&(x.model||'')===(d.model||'')&&(x.item||'')===(d.item||''));
+  if(dup)errs.push(`${d.line} Cell ${d.cell} ${d.model}-${d.item} กะ ${d.sh} วันที่ ${thd(d.date)} บันทึกแล้ว (${dup.id})`);
+  return {r,c,ok,errs};}
+const stp=(f,v,step,ex='')=>`<div class="stp"><button data-st="${f}" data-d="-${step}" aria-label="ลด">−</button><input ${ex} type="number" inputmode="numeric" value="${esc(v)}"><button data-st="${f}" data-d="${step}" aria-label="เพิ่ม">+</button></div>`;
+function form(){
+  const d=draft;const n=i=>`<span class="num" data-n="${i}">${i+1}</span>`;
+  return `<div class="card"><div class="step">${n(0)}<div><h3>ไลน์ · Cell · Model</h3><div class="seg" style="grid-template-columns:repeat(${Math.max(LINES.length,2)},minmax(0,1fr))">${LINES.map(l=>`<button data-k="line" data-val="${esc(l.id)}" class="${d.line===l.id?'on':''}">${esc(l.id).replace('-','<br>')}</button>`).join('')}</div>${cellPick(d)}</div></div></div>
+  <div class="card"><div class="step">${n(1)}<div><h3>วันที่และกะ</h3>
+    <label class="in" style="margin-bottom:10px">วันที่ผลิต<input id="f_date" data-f="date" type="date" max="${today}" value="${d.date}"></label>
+    <div class="seg c2">${['A','B'].map(s=>`<button data-k="sh" data-val="${s}" class="${d.sh===s?'on':''}">กะ ${s}<small>${SH[s].t}</small></button>`).join('')}</div>
+    </div></div></div>
+  <div class="card"><div class="step">${n(2)}<div><h3>เวลาทำงานตามแผน</h3>
+    <label class="in">เวลาทำงานหลังหักพัก (ชั่วโมง)${stp('hrs',h2(d.hrs),0.25,'id="f_hrs" data-f="hrs" inputmode="decimal" step="0.01"')}</label><div class="sum" id="planSum"></div></div></div></div>
+  <div class="card"><div class="step">${n(3)}<div><h3>เครื่องหยุด (Downtime)</h3>
+    <div class="dt">${RS.map(r=>`<button data-dt="${esc(r)}">+ ${esc(r)}</button>`).join('')}</div>${jcHint(d)}
+    ${d.downs.map((x,i)=>`<div class="dl"><span>${esc(x.r)}</span>${stp('dm'+i,x.m,5,`data-di="${i}"`)}<button class="x" data-rm="${i}" aria-label="ลบ">×</button></div>`).join('')||'<div class="sum">ไม่มีเครื่องหยุด แตะสาเหตุด้านบนเพื่อเพิ่ม (นาที)</div>'}</div></div></div>
+  <div class="card"><div class="step">${n(4)}<div><h3>ยอดผลิต</h3><div class="fld">
+    <label class="in" style="grid-column:1/-1">Cycle time มาตรฐาน (วินาที/ชิ้น)<input id="f_ct" data-f="ct" type="number" inputmode="decimal" value="${esc(d.ct)}"></label>
+    <label class="in">ผลิตทั้งหมด (ชิ้น)<input id="f_total" data-f="total" type="number" inputmode="numeric" value="${esc(d.total)}" placeholder="0"></label>
+    <label class="in" id="l_ng">ของเสีย NG (ชิ้น)<input id="f_ng" data-f="ng" type="number" inputmode="numeric" value="${esc(d.ng)}" placeholder="0"></label></div>
+    <div class="sum" id="prodSum"></div></div></div></div>
+  <div class="sample">ผู้บันทึก: ${esc(user.n)} (${esc(user.id)})</div>`;
+}
+function live(){
+  const {r,c,ok,errs}=check();const done=ok.filter(Boolean).length;
+  $$('#form .num').forEach(e=>e.classList.toggle('ok',ok[+e.dataset.n]));
+  $('#prog').style.width=done/5*100+'%';
+  const ps=$('#planSum');
+  if(ps)ps.innerHTML=`<b>${h2(r.hrs)}</b> ชม. = <b>${c.plan}</b> นาที${r.ot?' (มี OT)':''} · หยุด <b>${c.down}</b> · เดินจริง <b>${c.run}</b> นาที<br>กรอกเวลาจริงหลังหักพักแล้ว เช่น 7.83 · 7.42 (ปกติ) หรือ 10.33 · 9.92 (ปกติ + OT)`;
+  const pd=$('#prodSum');if(pd)pd.innerHTML=`แผน <b>${r.ct?planOf(r).toLocaleString():'–'}</b> ชิ้น (เป้า P ${pc(TGT.P)}) · ควรผลิตได้ <b>${r.ct?Math.floor(c.run*60/r.ct).toLocaleString():'–'}</b> ชิ้น · ของดี <b>${Math.max(0,r.total-r.ng).toLocaleString()}</b> ชิ้น`;
+  const ng=$('#l_ng');if(ng)ng.classList.toggle('err',r.ng>r.total);
+  const miss=[draft.line?'เลือก Cell / Model / รหัส':'เลือกไลน์','เลือกกะ','เวลาทำงาน','','กรอกยอดผลิตและ Cycle time'].filter((t,i)=>!ok[i]&&t);
+  const can=!miss.length&&!errs.length&&!saving;
+  const msg=srvErr||(errs.length?errs.join(' · '):miss.length?'ยังขาด: '+miss.join(', '):'');
+  $('#live').innerHTML=`<div class="lr"><div class="o">${c.run&&r.total?pc(c.O):'–'}<small>OEE</small></div><div class="apq"><span>A <b>${pc(c.A)}</b></span><span>P <b>${pc(Math.min(c.P,9.99))}</b></span><span>Q <b>${pc(c.Q)}</b></span></div><button class="sv" id="save" ${can?'':'disabled'}>${saving?'กำลังบันทึก…':'บันทึก'}</button></div><div class="ms${srvErr?' e':''}">${esc(msg)}</div>`;
+}
+function drawForm(){const f=$('#form'),y=f.scrollTop;f.innerHTML=form();f.scrollTop=y;live();}
+function openEntry(){if(!LINES.length){toast('ยังโหลดข้อมูลไลน์ไม่ได้','warn');return;}draft=newDraft();srvErr='';$('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
+function closeEntry(){$('#entry').classList.remove('open');}
+async function save(){
+  const {r,c,ok,errs}=check();if(errs.length||ok.includes(false)||saving)return;
+  const record={date:draft.date,line:draft.line,cell:draft.cell,model:draft.model,item:draft.item,sh:draft.sh,hrs:r.hrs,ct:r.ct,total:r.total,ng:r.ng,downs:draft.downs.map(x=>({r:x.r,m:+x.m||0})).filter(x=>x.m>0)};
+  const remember=()=>ls.set('oee_last_entry',{line:record.line,cell:record.cell,model:record.model,item:record.item});
+  saving=true;srvErr='';live();
+  try{
+    const sv=await api('saveRecord',{empId:user.id,record});
+    recs.push(sv);remember();saving=false;closeEntry();fl=record.line;tab='home';render(true);
+    toast(`บันทึก ${sv.id} แล้ว · OEE ${pc(c.O)}`);
+  }catch(e){
+    saving=false;
+    if(e.server){srvErr=e.message;live();}
+    else{const q=qGet();q.push({empId:user.id,record,at:Date.now()});qSet(q);remember();
+      closeEntry();fl=record.line;tab='home';netOk=false;render(true);
+      toast('ยังส่งไม่ได้ บันทึกไว้ในเครื่องแล้ว จะส่งให้อัตโนมัติ','warn',4000);}
+  }
+}
+
+/* ---------- sheets & toast ---------- */
+function sheet(html){const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div class="in2"><div class="grab"></div>${html}</div>`;
+  const close=()=>{s.classList.remove('open');setTimeout(()=>s.remove(),380);};
+  s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))close();
+    if(e.target.closest('[data-yes]')){close();logout();}});
+  $('#scr').appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('open')));animateIn(s);}
+function detail(r){if(!r)return;const c=calc(r);const S=shOf(r.sh);
+  sheet(`<h3 style="margin:0;font-size:18px">${esc(lnm(r))} · กะ ${esc(r.sh)}${r.ot?'<span class="tag">OT</span>':''}</h3><small class="calc">${esc(r.id)} · ${thd(r.date)}${r.model?' · Model '+esc(mdl(r)):''} · ${esc(ename(r))} · ${S.t}${r.ot?' + OT '+S.ot:''}</small>
+  <div class="hero" style="margin-top:14px">${ring(c.O)}<div>${bars(c)}</div></div>
+  <div class="calc" style="margin-top:12px;background:var(--soft);border-radius:12px;padding:10px 12px">เวลาทำงาน <b>${h2(r.hrs)}</b> ชม. = <b>${c.plan}</b> นาที<br>A = เดินจริง <b>${c.run}</b> ÷ <b>${c.plan}</b> นาที<br>P = (<b>${r.ct}</b> วิ × <b>${r.total.toLocaleString()}</b> ชิ้น ÷ 60) ÷ <b>${c.run}</b> นาที<br>Q = ของดี <b>${(r.total-r.ng).toLocaleString()}</b> ÷ <b>${r.total.toLocaleString()}</b> ชิ้น<br>แผน <b>${planOf(r).toLocaleString()}</b> ชิ้น · ผลิตได้ <b>${r.total.toLocaleString()}</b> · ต่างจากแผน <b style="color:${r.total>=planOf(r)?'var(--q)':'var(--bad)'}">${(r.total-planOf(r)>0?'+':'')+(r.total-planOf(r))}</b></div>
+  <h3 style="margin:16px 0 10px">เครื่องหยุด ${c.down} นาที</h3>${lossHTML(lossOf([r]))}<div class="calc" style="margin-top:12px">ตรวจสอบโดย: <b>${r.chk?esc(r.chk):'ยังไม่ตรวจ'}</b></div>${!r.chk&&user.r==='Line Leader'?`<button class="btn pri" data-chk="${esc(r.id)}" style="margin-top:10px">ยืนยันตรวจสอบ</button>`:''}<button class="btn" data-close style="margin-top:14px">ปิด</button>`);}
+function toast(t,kind,ms=2400){$$('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast'+(kind?' '+kind:'');
+  e.innerHTML=kind?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17v.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>';
+  e.append(document.createTextNode(t));$('#scr').appendChild(e);setTimeout(()=>{e.classList.add('hide');setTimeout(()=>e.remove(),300)},ms);}
+async function doCheck(id,btn){
+  const rr=recs.find(x=>x.id===id);if(!rr||user.r!=='Line Leader')return;
+  btn.disabled=true;btn.textContent='กำลังบันทึก…';
+  try{const res=await api('checkRecord',{empId:user.id,recordId:id});rr.chk=res.chk;$$('.sheet').forEach(x=>x.remove());render(false);detail(rr);toast('ตรวจสอบ '+id+' แล้ว');}
+  catch(e){btn.disabled=false;btn.textContent='ยืนยันตรวจสอบ';toast(e.server?e.message:'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง','err',3500);}
+}
+
+/* ---------- events ---------- */
+$('#scr').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const D=t.dataset;
+  if(D.key){key(D.key);return;}
+  if(D.retry){boot();return;}
+  if(t.id==='lgGo'){login();return;}
+  if(D.tab){go(D.tab);return;}
+  if(D.open){openEntry();return;}
+  if(D.sync){loadRecs();flush();render(false);return;}
+  if(D.flush){flush(true);return;}
+  if(D.fl){fl=D.fl;if(fl!=='ALL'&&!LB(fl))fl='ALL';render(false);return;}
+  if(D.fc){fc=D.fc;render(false);return;}
+  if(D.fs){fs=D.fs;render(false);return;}
+  if(D.chk){doCheck(D.chk,t);return;}
+  if(D.id){detail(recs.find(r=>r.id===D.id));return;}
+  if(D.logout){sheet(`<h3 style="margin:0 0 6px;font-size:18px">ออกจากระบบ?</h3><p class="calc" style="margin:0 0 14px">ข้อมูลที่บันทึกแล้วจะไม่หายไป${qGet().length?' และรายการที่รอส่งยังอยู่ในเครื่องนี้':''}</p><button class="btn red" data-yes>ออกจากระบบ</button><button class="btn" data-close style="margin-top:8px">ยกเลิก</button>`);return;}
+  if(t.id==='cancel'){closeEntry();return;}
+  if(t.id==='save'){save();return;}
+  if(!draft||saving)return;
+  srvErr='';
+  if(D.k){if(D.k==='line'&&draft.line!==D.val){const L=LB(D.val);Object.assign(draft,{cell:'',model:'',item:'',ct:L?L.ct:''});}
+    if(D.k==='model'&&draft.model!==D.val)draft.item='';
+    draft[D.k]=D.val;autoPick(draft);if(draft.item&&['line','model','item'].includes(D.k))draft.ct=ctOf(draft.line,draft.model,draft.item);drawForm();}
+  else if(D.dt){draft.downs.push({r:D.dt,m:10});drawForm();}
+  else if(D.rm){draft.downs.splice(+D.rm,1);drawForm();}
+  else if(D.st){const d=+D.d;const f=D.st;
+    if(f.startsWith('dm')){const i=+f.slice(2);draft.downs[i].m=Math.max(0,(+draft.downs[i].m||0)+d);t.parentNode.querySelector('input').value=draft.downs[i].m;}
+    else{draft[f]=Math.max(0,Math.round(((+draft[f]||0)+d)*100)/100);t.parentNode.querySelector('input').value=f==='hrs'?h2(draft[f]):draft[f];}
+    live();}
+});
+$('#form').addEventListener('input',e=>{const t=e.target;if(!draft)return;srvErr='';
+  if(t.dataset.f)draft[t.dataset.f]=t.value;else if(t.dataset.di!==undefined)draft.downs[+t.dataset.di].m=t.value;live();});
+document.addEventListener('keydown',e=>{if(user)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('b');else if(e.key==='Escape')key('c');else if(e.key==='Enter')login();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user){loadRecs();flush();}});
+window.addEventListener('online',()=>{if(user){loadRecs();flush();}});
+setInterval(()=>{if(user&&document.visibilityState==='visible'){loadRecs();flush();}},REFRESH_MS);
+const tick=()=>{$('#clock').textContent=hm(new Date());};tick();setInterval(tick,30000);
+
+/* ---------- start ---------- */
+async function boot(){
+  const cached=ls.get('oee_cfg',null);
+  if(cached&&!ready){applyConfig(cached);ready=true;}
+  if(!ready)setMsg('กำลังโหลดข้อมูลไลน์…');
+  try{applyConfig(await api('getConfig'));ready=true;if(!user&&!pend)setMsg('');if(user)render(false);}
+  catch(e){if(!ready)setMsg(e.server?e.message:'โหลดข้อมูลไม่ได้ ตรวจอินเทอร์เน็ต',true,true);}
+  const su=ls.get('oee_user',null);
+  if(ready&&su&&!user){pend=su;login();}
+  pinShow();
+}
+pinShow();boot();
+}
+</script>
+</body>
+</html>
