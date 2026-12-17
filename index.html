@@ -114,13 +114,37 @@ button:active{transform:scale(.96)}
 .trend .c i{display:block;width:100%;max-width:28px;height:0;border-radius:6px 6px 2px 2px;transition:height .9s cubic-bezier(.2,.8,.2,1)}
 .trend .c b{font-size:12px;font-variant-numeric:tabular-nums}
 .trend .g{position:absolute;left:0;right:0;border-top:1.5px dashed var(--q)}
-.trend .g span{position:absolute;right:0;top:-20px;font-size:12px;color:var(--q);background:var(--card);padding:0 4px}
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;margin-bottom:10px}.th h3{white-space:nowrap}.th h3{margin:0}
+.lgd{font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lgd i{width:10px;height:10px;border-radius:3px;display:inline-block}.lgd i.ok{background:var(--q)}.lgd i.ng{background:var(--bad);margin-left:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{text-align:center;font-size:12px;color:var(--mut);padding-bottom:2px}
+.cal .d{min-height:52px;border:0;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;color:var(--mut);font:inherit}
+.cal .d small{font-size:11px;line-height:1}
+.cal .d b{font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cal .d.ok{background:var(--q);color:#fff}.cal .d.ng{background:var(--bad);color:#fff}
+.cal .d.td{outline:2px solid var(--ink);outline-offset:1px}
+.cal .d.sp{background:color-mix(in srgb,var(--a) 16%,var(--soft));color:var(--a)}.cal .d.sp b{font-size:12px}.cal .d.hs{box-shadow:inset 0 -3px 0 var(--a)}
+.lgd i.sp{background:color-mix(in srgb,var(--a) 40%,var(--soft));margin-left:6px}
+.lb.sp{color:var(--mut)}
+.dsec{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.dsec h4{margin:0 0 8px;font-size:15px}
+.dsec .kv{padding:8px 0;font-size:14px}.dsec .kv small{font-size:12px}
+.lbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--soft)}.lbar i{display:block;height:100%}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;margin-top:8px;color:var(--mut)}.lgrid b{color:var(--ink)}
+.lgrid span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:6px}
+.mini5{display:flex;gap:8px;align-items:flex-end;height:96px}.mini5 div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px}
+.mini5 i{display:block;width:70%;max-width:30px;border-radius:5px 5px 2px 2px;margin:2px 0}.mini5 small{color:var(--mut);font-size:11px}.cal .d.fu{opacity:.45}
+.trend .g{z-index:2;pointer-events:none}.trend .g span{position:absolute;top:-17px;font-size:11px;line-height:15px;color:var(--q);background:color-mix(in srgb,var(--card) 45%,transparent);border-radius:4px;padding:0 3px;font-weight:600}
 .days{display:flex;gap:8px;font-size:12px;color:var(--mut);margin-top:4px}
 .days span{flex:1;text-align:center}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cmp div{background:var(--soft);border-radius:14px;padding:12px}
 .cmp small{color:var(--mut);font-size:13px;display:block}
 .cmp b{font-size:26px;font-variant-numeric:tabular-nums}
+.cmp .mini{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px 64px;gap:6px;align-items:center;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:right}
+.mt>:first-child{text-align:left;font-weight:600}
+.mt.h{color:var(--mut);font-size:12px;padding-top:0}
+.mt.t{border-bottom:0;font-weight:700}
 .prof{text-align:center;padding:8px 0 4px}
 .prof .big{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(160deg,#2a9a58,var(--deep));color:#fff;display:grid;place-items:center;font-size:32px;font-weight:700}
 .prof h2{margin:0;font-size:22px}
@@ -140,7 +164,11 @@ button:active{transform:scale(.96)}
 .lg-top h1{margin:0;font-size:30px;line-height:1.1}
 .lg-top p{margin:6px 0 0;opacity:.75;font-size:14px}
 .lg-box{padding:0 28px calc(26px + env(safe-area-inset-bottom,0px))}
-.lg-l{text-align:center;margin:0 0 12px;font-size:15px;opacity:.85}
+.lg-l{display:block;text-align:center;margin:0 0 12px;font-size:15px;opacity:.85}
+.emp-in{display:block;width:100%;max-width:300px;margin:0 auto;height:60px;border-radius:16px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;text-align:center;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.emp-in::placeholder{color:rgba(255,255,255,.4);font-size:18px;font-weight:500;letter-spacing:0;text-transform:none}
+.emp-in:focus{outline:none;border-color:#7CF0A5;background:rgba(124,240,165,.12)}
+.emp-in.bad{border-color:#ff8a80;background:rgba(255,80,60,.15);animation:shake .4s}
 .pins{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:300px;margin:0 auto}
 .pins i{height:52px;border-radius:12px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700;transition:border-color .2s,background-color .2s}
 .pins i.f{border-color:#7CF0A5;background:rgba(124,240,165,.12)}
@@ -241,17 +269,13 @@ label.in.err input{border-color:var(--bad)}
         <p>บันทึกการผลิต ไลน์ ABS</p>
       </div>
       <div class="lg-box">
-        <p class="lg-l">กรอกรหัสพนักงาน 6 หลัก</p>
-        <div class="pins" id="pins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="lg-msg" id="lgMsg" aria-live="polite"></div>
-        <div class="keys" id="keys">
-          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
-          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
-          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
-          <button data-key="c" class="s">ล้าง</button><button data-key="0">0</button><button data-key="b" class="s" aria-label="ลบ">⌫</button>
-        </div>
-        <button class="lg-go" id="lgGo" disabled>เข้าสู่ระบบ</button>
-        <p class="lg-hint">ใช้รหัสพนักงานที่ลงทะเบียนในระบบ</p>
+        <form id="lgForm" autocomplete="off">
+          <label class="lg-l" for="empIn">รหัสพนักงาน</label>
+          <input id="empIn" class="emp-in" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="เช่น 12345AB">
+          <div class="lg-msg" id="lgMsg" aria-live="polite"></div>
+          <button class="lg-go" id="lgGo" type="submit" disabled>เข้าสู่ระบบ</button>
+        </form>
+        <p class="lg-hint">ตัวเลขและตัวอักษรอังกฤษ 4–12 ตัว ตามที่ลงทะเบียนในระบบ</p>
       </div>
     </section>
 
@@ -266,7 +290,7 @@ label.in.err input{border-color:var(--bad)}
     </nav>
 
     <section class="modal" id="entry" aria-label="บันทึกการผลิต">
-      <div class="mh"><button id="cancel">ยกเลิก</button><h2>บันทึกการผลิต</h2><span></span></div>
+      <div class="mh"><button id="cancel">ยกเลิก</button><h2 id="mTitle">บันทึกการผลิต</h2><span></span></div>
       <div class="prog"><i id="prog" style="width:0"></i></div>
       <div class="mb" id="form"></div>
       <div class="live" id="live"></div>
@@ -293,20 +317,26 @@ async function api(action,payload={},timeout=25000){
   }finally{clearTimeout(tm);}
 }
 
-let LINES=[],RS=[],TGT={A:.9582,P:.89,Q:.985,O:.84};
-const SH={A:{t:'08:00–17:00',ot:'17:30–20:00'},B:{t:'20:00–05:00',ot:'05:30–08:00'}};
-const shOf=s=>SH[s]||{t:'',ot:''};
+let LINES=[],RS=[],TGTS={Manual:{A:.9582,P:.89,Q:.985,O:.84}},LTYPE={};
+const PER={Day:{n:'เช้า',t:'08:00–17:00',ot:'17:30–20:00'},Night:{n:'ดึก',t:'20:00–05:00',ot:'05:30–08:00'}};
+const perOf=p=>PER[p]||{n:'',t:'',ot:''};
+const shTxt=r=>'กะ '+esc(r.sh)+(r.per?' · '+perOf(r.per).n:'');
 function applyConfig(cfg){
   const m={};
+  PART={};(cfg.master||[]).forEach(x=>{PART[[x.line,x.cell,x.model,x.item].join('|')]=x.partNo||'';});
   (cfg.master||[]).forEach(x=>{
     const L=m[x.line]||(m[x.line]={id:x.line,ct:x.ct,jc:x.jobChange,cells:[],models:{}});
-    if(!L.cells.includes(x.cell))L.cells.push(x.cell);
+    if(x.cell&&!L.cells.includes(x.cell))L.cells.push(x.cell);
     const arr=L.models[x.model]||(L.models[x.model]=[]);
     if(!arr.some(p=>p[0]===x.item))arr.push([x.item,x.ct]);
   });
   LINES=Object.values(m).sort((a,b)=>a.id.localeCompare(b.id));LINES.forEach(L=>L.cells.sort());
-  RS=cfg.downtimeCategories||[];
-  const t=cfg.targets||{};TGT={A:+t.A||0,P:+t.P||0,Q:+t.Q||0,O:+t.OEE||0};
+  LINES.forEach(L=>{L.hasCell=L.cells.length>0;});
+  RS=cfg.downtimeCategories||[];if(cfg.stopReasons&&cfg.stopReasons.length)STOPR=cfg.stopReasons;
+  const t=cfg.targets||{};TGTS={};
+  if('A' in t||'OEE' in t)TGTS.Manual={A:+t.A||0,P:+t.P||0,Q:+t.Q||0,O:+t.OEE||0};
+  else Object.keys(t).forEach(k=>{const x=t[k]||{};TGTS[k]={A:+x.A||0,P:+x.P||0,Q:+x.Q||0,O:+x.OEE||0,year:x.year};});
+  LTYPE=Object.assign({},cfg.lineTypes||{});(cfg.master||[]).forEach(x=>{if(x.lineType)LTYPE[x.line]=x.lineType;});
   ls.set('oee_cfg',cfg);
 }
 
@@ -315,25 +345,56 @@ const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const MTH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const thd=k=>{const[y,m,d]=String(k).split('-').map(Number);return d&&m?d+' '+MTH[m-1]:esc(k)};
-function nowInfo(){const d=new Date(),m=d.getHours()*60+d.getMinutes();let s,ph;
-  if(m>=480&&m<1020){s='A';ph='เวลาปกติ'}else if(m>=1020&&m<1050){s='A';ph='พักก่อน OT'}else if(m>=1050&&m<1200){s='A';ph='ช่วง OT'}
-  else if(m>=1200||m<300){s='B';ph='เวลาปกติ'}else if(m<330){s='B';ph='พักก่อน OT'}else{s='B';ph='ช่วง OT'}
+function nowInfo(){const d=new Date(),m=d.getHours()*60+d.getMinutes();let p,ph;
+  if(m>=480&&m<1020){p='Day';ph='เวลาปกติ'}else if(m>=1020&&m<1050){p='Day';ph='พักก่อน OT'}else if(m>=1050&&m<1200){p='Day';ph='ช่วง OT'}
+  else if(m>=1200||m<300){p='Night';ph='เวลาปกติ'}else if(m<330){p='Night';ph='พักก่อน OT'}else{p='Night';ph='ช่วง OT'}
   const pd=new Date(d);if(m<480)pd.setDate(pd.getDate()-1);
-  return {s,ph,ot:ph==='ช่วง OT',date:dkey(pd),range:ph==='ช่วง OT'?SH[s].ot:SH[s].t};}
+  return {per:p,ph,ot:ph==='ช่วง OT',date:dkey(pd),range:ph==='ช่วง OT'?PER[p].ot:PER[p].t};}
 let NOW=nowInfo(),today=NOW.date;
 const ago=n=>{const[y,m,d]=today.split('-').map(Number);return dkey(new Date(y,m-1,d-n));};
 const h2=h=>(+h||0).toFixed(2);
+const ymOf=k=>String(k).slice(0,7);
+const prevYm=ym=>{let[y,m]=ym.split('-').map(Number);m--;if(m<1){m=12;y--;}return y+'-'+pad(m);};
+const thm=ym=>{const[y,m]=ym.split('-').map(Number);return MTH[m-1]+' '+String(y+543).slice(2);};
 function calc(r){const plan=Math.max(0,Math.round((+r.hrs||0)*60));const down=(r.downs||[]).reduce((s,x)=>s+(+x.m||0),0);const run=Math.max(0,plan-down);
   const A=plan?run/plan:0,P=run?(r.ct*r.total/60)/run:0,Q=r.total?(r.total-r.ng)/r.total:0;return {plan,down,run,A,P,Q,O:A*Math.min(P,1)*Q};}
 const pc=x=>((+x||0)*100).toFixed(1)+'%';
-const col=o=>o>=TGT.O?'var(--q)':o>=.65?'var(--warn)':'var(--bad)';
+const NOT={A:0,P:0,Q:0,O:0};
+const typeOf=line=>LTYPE[line]||'Manual';
+const tOf=line=>TGTS[typeOf(line)]||TGTS.Manual||Object.values(TGTS)[0]||NOT;
+const tRec=r=>r&&r.tgt&&r.tgt.O?r.tgt:tOf(r&&r.line);
+const tCtx=lines=>{const ts=[...new Set(lines.map(typeOf))];return ts.length<=1?tOf(lines[0]):null;};
+const ctxLines=()=>fl!=='ALL'?[fl]:LINES.map(l=>l.id);
+const ctxT=()=>tCtx(ctxLines());
+const pt=x=>+((+x||0)*100).toFixed(2)+'%';
+const tLabel=t=>`A ${pt(t.A)} · P ${pt(t.P)} · Q ${pt(t.Q)} · OEE ${pt(t.O)}`;
+const col=(o,t)=>{t=t||ctxT()||tOf();return o>=t.O?'var(--q)':o>=.65?'var(--warn)':'var(--bad)';};
+function tgtHTML(a){const t=ctxT();
+  if(t)return `<div class="tgt"><span>เป้า ${esc(typeOf(ctxLines()[0]))} · ${tLabel(t)}</span><b style="color:${col(a.O,t)}">${a.O>=t.O?'ผ่านเป้า':'ต่ำกว่าเป้า '+((t.O-a.O)*100).toFixed(1)+' จุด'}</b></div>`;
+  return `<div class="tgt"><span>${Object.keys(TGTS).map(k=>'เป้า '+esc(k)+' '+pc(TGTS[k].O)).join(' · ')}</span><b>แตะไลน์เพื่อเทียบเป้า</b></div>`;}
 
 let recs=[],lastSync=null,netOk=true,syncing=false,saving=false,srvErr='';
+let stops=[],STOPR=['วันหยุด','ไม่มีออเดอร์','PM Cleaning Magazine','PM อื่นๆ'],mode='prod',sdraft=null,hasStopApi=true;
+const ovCell=(a,b)=>!a||!b||a===b;
+const ovPer=(a,b)=>a==='All'||b==='All'||a===b;
+const SPER={All:'ทั้งวัน',Day:'เช้า',Night:'ดึก'};
+const SF=l=>l.filter(x=>(fl==='ALL'||x.line===fl)&&(fc==='ALL'||!x.cell||x.cell===fc));
+const stopAt=(date,line,cell,per)=>stops.find(x=>x.date===date&&x.line===line&&ovCell(x.cell,cell)&&ovPer(x.per,per));
 const ename=r=>r.empName||r.emp||'';
+let PART={},editId=null;
+const canRec=()=>!!user&&['Line Leader','Supervisor'].includes(user.r);
+const isSup=()=>!!user&&user.r==='Supervisor';
+const ulines=()=>user?(user.lines&&user.lines.length?user.lines:(user.line?[user.line]:[])):[];
+const lineOk=line=>isSup()||!ulines().length||ulines().includes(line);
+const myLines=()=>LINES.filter(l=>lineOk(l.id));
+const defLine=()=>{const last=ls.get('oee_last_entry',{});return fl!=='ALL'&&lineOk(fl)?fl:(myLines().length===1?myLines()[0].id:(LB(last.line)&&lineOk(last.line)?last.line:''));};
+const canEdit=r=>isSup()||(canRec()&&!r.chk&&r.emp===user.id&&lineOk(r.line));
+const ordKey=r=>r.date+(r.per==='Night'?'2':'1');
+const dtm=iso=>{if(!iso)return'';const d=new Date(iso);return isNaN(d)?'':d.getDate()+' '+MTH[d.getMonth()]+' '+hm(d);};
 const LB=id=>LINES.find(l=>l.id===id);
 const mdl=r=>r.model?r.model+'-'+r.item:'';
 const ctOf=(id,m,it)=>{const L=LB(id),p=L&&L.models&&L.models[m]&&L.models[m].find(x=>x[0]===it);return p?p[1]:(L?L.ct:0);};
-const planOf=r=>r.ct?Math.round(calc(r).plan*60/r.ct*TGT.P):0;
+const planOf=r=>r.ct?Math.round(calc(r).plan*60/r.ct*tRec(r).P):0;
 const jcHint=d=>{const L=LB(d.line);return L&&L.jc?`<div class="sum" style="margin:0 0 10px">Job Change มาตรฐาน ${esc(L.jc)}</div>`:'';};
 const lnm=r=>r.line+(r.cell?' · Cell '+r.cell:'');
 function agg(list){if(!list.length)return null;let plan=0,run=0,ideal=0,tot=0,good=0;
@@ -344,6 +405,21 @@ const byKey=(list,fn)=>{const m={};list.forEach(r=>{const k=fn(r);if(k)(m[k]=m[k
 const cellHTML=list=>{const x=byKey(list,r=>r.cell);if(!x.length)return'';return `<div class="card"><h3>เทียบ Cell</h3><div class="cmp">${x.map(([k,a])=>`<div><small>Cell ${esc(k)} · ${a.tot.toLocaleString()} ชิ้น</small><b style="color:${col(a.O)}">${pc(a.O)}</b></div>`).join('')}</div></div>`;};
 const modelHTML=list=>{const x=byKey(list,mdl);if(!x.length)return'';return `<div class="card"><h3>OEE แยกตาม Model-รหัส</h3>${x.map(([k,a])=>`<div class="loss"><span>${esc(k)}</span><div class="tr"><i data-w="${a.O*100}" style="background:${col(a.O)}"></i></div><b>${pc(a.O)}</b></div>`).join('')}</div>`;};
 const planHTML=list=>{if(!list.length)return'';const pl=list.reduce((s,r)=>s+planOf(r),0),fg=list.reduce((s,r)=>s+r.total,0),df=fg-pl;return `<div class="kpis"><div class="kpi"><small>แผน (ชิ้น)</small><b>${pl.toLocaleString()}</b></div><div class="kpi"><small>ผลิตได้</small><b>${fg.toLocaleString()}</b></div><div class="kpi"><small>ต่างจากแผน</small><b style="color:${df>=0?'var(--q)':'var(--bad)'}">${df>0?'+':''}${df.toLocaleString()}</b></div></div>`;};
+function monthHTML(base){
+  const cur=ymOf(today),prv=prevYm(cur);
+  const a=agg(base.filter(r=>ymOf(r.date)===cur)),b=agg(base.filter(r=>ymOf(r.date)===prv));
+  const box=(lab,x)=>`<div><small>${lab}</small><b style="color:${x?col(x.O):'inherit'}">${x?pc(x.O):'–'}</b><span class="mini">${x?`A ${pc(x.A)} · P ${pc(x.P)} · Q ${pc(x.Q)}`:'ไม่มีข้อมูล'}</span></div>`;
+  const dl=a&&b?(a.O-b.O)*100:null;
+  return `<div class="card"><h3>OEE รายเดือน${fl==='ALL'?' · ทุกไลน์':' · '+esc(fl)}</h3><div class="cmp">${box('เดือนนี้ · '+thm(cur),a)}${box('เดือนก่อน · '+thm(prv),b)}</div>${dl!==null?`<div class="tgt"><span>เทียบเดือนก่อน${ctxT()?' · เป้า '+pc(ctxT().O):''}</span><b style="color:${dl>=0?'var(--q)':'var(--bad)'}">${dl>=0?'▲ +':'▼ '}${dl.toFixed(1)} จุด</b></div>`:''}</div>`;
+}
+function monthTable(){
+  const cur=ymOf(today),prv=prevYm(cur);const L=F(recs);
+  const by=fl==='ALL'?(r=>r.line):(r=>r.cell?'Cell '+r.cell:'ทั้งไลน์');
+  const keys=[...new Set(L.map(by))].sort();if(!keys.length)return'';
+  const row=(name,g,cls='')=>{const a=agg(g.filter(r=>ymOf(r.date)===cur)),b=agg(g.filter(r=>ymOf(r.date)===prv));const dl=a&&b?(a.O-b.O)*100:null;const t=tCtx([...new Set(g.map(r=>r.line))]);
+    return `<div class="mt${cls}"><span>${esc(name)}</span><span style="color:${b?(t?col(b.O,t):'inherit'):'inherit'}">${b?pc(b.O):'–'}</span><span style="color:${a?(t?col(a.O,t):'inherit'):'inherit'}">${a?pc(a.O):'–'}</span><span style="color:${dl===null?'inherit':dl>=0?'var(--q)':'var(--bad)'}">${dl===null?'–':(dl>=0?'+':'')+dl.toFixed(1)}</span></div>`;};
+  return `<div class="card"><h3>OEE เดือนนี้เทียบเดือนก่อน</h3><div class="mt h"><span>${fl==='ALL'?'ไลน์':esc(fl)}</span><span>${thm(prv)}</span><span>${thm(cur)}</span><span>ต่าง (จุด)</span></div>${keys.map(k=>row(k,L.filter(r=>by(r)===k))).join('')}${keys.length>1?row('รวม',L,' t'):''}</div>`;
+}
 let user=null,tab='home',fl='ALL',fs='ALL',fc='ALL',draft=null;
 
 /* ---------- คิวรายการที่ยังส่งไม่ได้ ---------- */
@@ -355,7 +431,7 @@ async function flush(manual){
   const rest=[];let sent=0,netFail=false;
   for(const it of q){
     if(netFail){rest.push(it);continue;}
-    try{await api('saveRecord',{empId:it.empId,record:it.record});sent++;}
+    try{if(it.kind==='stop')await api('saveStop',{empId:it.empId,stop:it.stop});else await api('saveRecord',{empId:it.empId,record:it.record});sent++;}
     catch(e){
       if(!e.server){netFail=true;rest.push(it);}
       else if(/บันทึกแล้ว/.test(e.message)){sent++;}
@@ -371,7 +447,12 @@ async function flush(manual){
 /* ---------- โหลดข้อมูล ---------- */
 async function loadRecs(){
   if(syncing)return;syncing=true;
-  try{recs=await api('getRecords',{days:8});lastSync=new Date();netOk=true;}
+  try{
+    if(hasStopApi){
+      try{const d=await api('getData',{months:2,days:8});recs=d.records||[];stops=d.stops||[];}
+      catch(e){if(e.server&&/ไม่รู้จักคำสั่ง/.test(e.message)){hasStopApi=false;recs=await api('getRecords',{months:2,days:8});stops=[];}else throw e;}
+    }else recs=await api('getRecords',{months:2,days:8});
+    lastSync=new Date();netOk=true;}
   catch(e){netOk=false;}
   finally{syncing=false;}
   NOW=nowInfo();today=NOW.date;
@@ -379,12 +460,13 @@ async function loadRecs(){
 }
 
 /* ---------- pieces ---------- */
-const ring=o=>{const C=2*Math.PI*58;return `<div class="ring"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="70" cy="70" r="58" fill="none" stroke="${col(o)}" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 ${C}" data-dash="${C*o} ${C}"/></svg><div class="v"><b data-count="${(o*100).toFixed(1)}">0.0</b><span>% OEE</span></div></div>`;};
+const ring=(o,t)=>{const C=2*Math.PI*58;return `<div class="ring"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="70" cy="70" r="58" fill="none" stroke="${col(o,t)}" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 ${C}" data-dash="${C*o} ${C}"/></svg><div class="v"><b data-count="${(o*100).toFixed(1)}">0.0</b><span>% OEE</span></div></div>`;};
 const bars=a=>[['A','Availability',a.A,'var(--a)'],['P','Performance',a.P,'var(--p)'],['Q','Quality',a.Q,'var(--q)']].map(([k,n,v,c])=>`<div class="bar"><div class="l"><span>${k} · ${n}</span><b>${pc(v)}</b></div><div class="tr"><i data-w="${v*100}" style="background:${c}"></i></div></div>`).join('');
 const lossHTML=L=>{const mx=L.length?L[0][1]:1;return L.length?L.map(([k,v])=>`<div class="loss"><span>${esc(k)}</span><div class="tr"><i data-w="${v/mx*100}"></i></div><b>${v} นาที</b></div>`).join(''):'<div class="empty">ไม่มี Downtime</div>';};
-const rowHTML=r=>{const c=calc(r);const p=String(r.line).split('-');return `<button class="row" data-id="${esc(r.id)}"><span class="lb">${esc(p[0])}<br>${esc(p[1]||'')}</span><span class="m"><div>${esc(lnm(r))} · กะ ${esc(r.sh)}${r.ot?'<span class="tag">OT</span>':''}</div><small>${r.model?esc(mdl(r))+' · ':''}${esc(ename(r))} · ${r.total.toLocaleString()} ชิ้น · NG ${r.ng}</small></span><span class="pill" style="background:${col(c.O)}">${pc(c.O)}</span></button>`;};
+const rowHTML=r=>{const c=calc(r);const p=String(r.line).split('-');return `<button class="row" data-id="${esc(r.id)}"><span class="lb">${esc(p[0])}<br>${esc(p[1]||'')}</span><span class="m"><div>${esc(lnm(r))} · ${shTxt(r)}${r.ot?'<span class="tag">OT</span>':''}</div><small>${r.model?esc(mdl(r))+' · ':''}${esc(ename(r))} · ${r.total.toLocaleString()} ชิ้น · NG ${r.ng}</small></span><span class="pill" style="background:${col(c.O,tRec(r))}">${pc(c.O)}</span></button>`;};
+const stopRow=x=>{const p=String(x.line).split('-');return `<button class="row" data-sid="${esc(x.id)}"><span class="lb sp">${esc(p[0])}<br>${esc(p[1]||'')}</span><span class="m"><div>${esc(x.line)}${x.cell?' · Cell '+esc(x.cell):''} · ${SPER[x.per]||esc(x.per)}</div><small>ไม่มีแผนผลิต · ${esc(x.reason)}${x.note?' · '+esc(x.note):''}</small></span><span class="pill" style="background:var(--mut)">หยุด</span></button>`;};
 const lineChips=()=>`<div class="chips">${[['ALL','ทุกไลน์'],...LINES.map(l=>[l.id,l.id])].map(([k,n])=>`<button class="chip${fl===k?' on':''}" data-fl="${esc(k)}">${esc(n)}</button>`).join('')}</div>`;
-const cellSeg=()=>{const L=LB(fl);if(fl!=='ALL'&&!(L&&L.cells))return'';return `<div class="segc">${[['ALL','ทุก Cell'],['A','Cell A'],['B','Cell B']].map(([k,n])=>`<button class="${fc===k?'on':''}" data-fc="${k}">${n}</button>`).join('')}</div>`;};
+const cellSeg=()=>{const L=LB(fl);if(fl!=='ALL'&&!(L&&L.hasCell))return'';if(fl==='ALL'&&!LINES.some(l=>l.hasCell))return'';return `<div class="segc">${[['ALL','ทุก Cell'],['A','Cell A'],['B','Cell B']].map(([k,n])=>`<button class="${fc===k?'on':''}" data-fc="${k}">${n}</button>`).join('')}</div>`;};
 const shiftSeg=()=>cellSeg()+`<div class="segc">${[['ALL','ทุกกะ'],['A','กะ A'],['B','กะ B']].map(([k,n])=>`<button class="${fs===k?'on':''}" data-fs="${k}">${n}</button>`).join('')}</div>`;
 const F=l=>l.filter(r=>(fl==='ALL'||r.line===fl)&&(fs==='ALL'||r.sh===fs)&&(fc==='ALL'||r.cell===fc));
 const pendHTML=()=>{const n=qGet().length;return n?`<button class="pend" data-flush="1"><span style="flex:1"><b>รอส่ง ${n} รายการ</b><br>บันทึกไว้ในเครื่องนี้ จะส่งอัตโนมัติเมื่อเชื่อมต่อได้</span><span>ส่งเลย</span></button>`:'';};
@@ -393,39 +475,65 @@ const syncLine=()=>`<div class="sample">${netOk?'ข้อมูลจาก Goo
 /* ---------- screens ---------- */
 function home(){
   const T=recs.filter(r=>r.date===today);const L=T.filter(r=>fl==='ALL'||r.line===fl);const a=agg(L);
-  let h=`<div class="band"><div class="hi"><div><small>สวัสดี</small><h1>คุณ${esc(user.n.split(' ')[0])}</h1></div><button class="av" data-tab="me" aria-label="โปรไฟล์">${esc(user.n[0]||'?')}</button></div><div class="now"><span class="dot${netOk?'':' off'}"></span>กะ ${NOW.s} · ${NOW.ph} · ${NOW.range}</div></div><div class="pad">`;
+  let h=`<div class="band"><div class="hi"><div><small>สวัสดี</small><h1>คุณ${esc(user.n.split(' ')[0])}</h1></div><button class="av" data-tab="me" aria-label="โปรไฟล์">${esc(user.n[0]||'?')}</button></div><div class="now"><span class="dot${netOk?'':' off'}"></span>${user.crew?'กะ '+esc(user.crew)+' · ':''}${PER[NOW.per].n} · ${NOW.ph} · ${NOW.range}</div></div><div class="pad">`;
   h+=`<div class="card hc"><div class="cap"><b>OEE วันนี้ · ${fl==='ALL'?'ทุกไลน์':esc(fl)}</b><span>${thd(today)}</span></div>`;
-  h+=a?`<div class="hero">${ring(a.O)}<div>${bars(a)}</div></div><div class="tgt"><span>เป้า 2026 · A ${pc(TGT.A)} · P ${pc(TGT.P)} · Q ${pc(TGT.Q)} · OEE ${pc(TGT.O)}</span><b style="color:${col(a.O)}">${a.O>=TGT.O?'ผ่านเป้า':'ต่ำกว่าเป้า '+((TGT.O-a.O)*100).toFixed(1)+' จุด'}</b></div>`:`<div class="empty">${lastSync||!netOk?'ยังไม่มีบันทึกวันนี้':'กำลังโหลดข้อมูล…'}<br><br><button class="btn pri" data-open="1">+ บันทึกการผลิต</button></div>`;
+  h+=a?`<div class="hero">${ring(a.O)}<div>${bars(a)}</div></div>${tgtHTML(a)}`:`<div class="empty">${lastSync||!netOk?'ยังไม่มีบันทึกวันนี้':'กำลังโหลดข้อมูล…'}<br><br><button class="btn pri" data-open="1">+ บันทึกการผลิต</button></div>`;
   h+=`</div>${pendHTML()}<div class="sec"><h3>ไลน์การผลิต</h3><small>แตะเพื่อดูทีละไลน์</small></div><div class="strip">`;
-  h+=LINES.map(l=>{const x=agg(T.filter(r=>r.line===l.id));return `<button class="lc${fl===l.id?' on':''}" data-fl="${esc(fl===l.id?'ALL':l.id)}"><div class="lt">${esc(l.id)}<i class="st" style="background:${x?col(x.O):'var(--line)'}"></i></div><div class="lv">${x?pc(x.O):'–'}</div><div class="tr"><i data-w="${x?x.O*100:0}" style="background:${x?col(x.O):'none'}"></i></div><small>${x?x.n+' รายการ · '+x.tot.toLocaleString()+' ชิ้น':'ยังไม่บันทึก'}</small></button>`;}).join('')+`</div>`;
+  h+=LINES.map(l=>{const x=agg(T.filter(r=>r.line===l.id));return `<button class="lc${fl===l.id?' on':''}" data-fl="${esc(fl===l.id?'ALL':l.id)}"><div class="lt">${esc(l.id)}<i class="st" style="background:${x?col(x.O,tOf(l.id)):'var(--line)'}"></i></div><div class="lv">${x?pc(x.O):'–'}</div><div class="tr"><i data-w="${x?x.O*100:0}" style="background:${x?col(x.O,tOf(l.id)):'none'}"></i></div><small>${x?x.n+' รายการ · '+x.tot.toLocaleString()+' ชิ้น':stops.some(z=>z.date===today&&z.line===l.id)?'ไม่มีแผนผลิต':'ยังไม่บันทึก'}</small></button>`;}).join('')+`</div>`;
+  h+=monthHTML(recs.filter(r=>fl==='ALL'||r.line===fl));
   if(a){h+=`<div class="kpis"><div class="kpi"><small>ผลิตได้</small><b>${a.tot.toLocaleString()}</b></div><div class="kpi"><small>ของเสีย</small><b style="color:var(--bad)">${a.ng.toLocaleString()}</b></div><div class="kpi"><small>เครื่องหยุด</small><b>${a.down} น.</b></div></div>`;
     h+=(fl!=='ALL'?cellHTML(L):'')+`<div class="card"><h3>สาเหตุเครื่องหยุดวันนี้</h3>${lossHTML(lossOf(L).slice(0,4))}</div><div class="card"><h3>บันทึกวันนี้</h3>${L.map(rowHTML).join('')}</div>`;}
+  const TS=stops.filter(x=>x.date===today&&(fl==='ALL'||x.line===fl));
+  if(TS.length)h+=`<div class="card"><h3>ไม่มีแผนผลิตวันนี้</h3>${TS.map(stopRow).join('')}</div>`;
   return h+syncLine()+`</div>`;
 }
 function hist(){
-  const L=F(recs).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.sh.localeCompare(a.sh));
+  const L=F(recs).slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.per||'').localeCompare(String(a.per||''))||String(b.sh).localeCompare(String(a.sh)));
   let h=`<div class="ttl"><h1>ประวัติ</h1><small>แตะรายการเพื่อดูรายละเอียดการคำนวณ</small></div><div class="pad">${lineChips()}${shiftSeg()}`;
-  if(!L.length)return h+'<div class="card empty">ไม่มีข้อมูลตามตัวกรอง</div>'+syncLine()+'</div>';
-  const days=[...new Set(L.map(r=>r.date))];
-  return h+days.map(d=>{const g=L.filter(r=>r.date===d),a=agg(g);return `<div class="dh">${thd(d)}${d===today?' · วันนี้':''} · เฉลี่ย ${pc(a.O)}</div><div class="card" style="padding:4px 14px">${g.map(rowHTML).join('')}</div>`;}).join('')+syncLine()+'</div>';
+  const LS=SF(stops);
+  if(!L.length&&!LS.length)return h+'<div class="card empty">ไม่มีข้อมูลตามตัวกรอง</div>'+syncLine()+'</div>';
+  const days=[...new Set([...L.map(r=>r.date),...LS.map(x=>x.date)])].sort().reverse();
+  return h+days.map(d=>{const g=L.filter(r=>r.date===d),gs=LS.filter(x=>x.date===d),a=agg(g);return `<div class="dh">${thd(d)}${d===today?' · วันนี้':''}${a?' · เฉลี่ย '+pc(a.O):' · ไม่มีแผนผลิต'}</div><div class="card" style="padding:4px 14px">${g.map(rowHTML).join('')}${gs.map(stopRow).join('')}</div>`;}).join('')+syncLine()+'</div>';
 }
+const tgtW=list=>{let w=0,t=0;list.forEach(r=>{const pl=calc(r).plan;w+=pl;t+=tRec(r).O*pl;});return w?t/w:0;};
+const WD=['จ','อ','พ','พฤ','ศ','ส','อา'];
+function calHTML(ym,W,S=[]){
+  const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const off=(new Date(y,m-1,1).getDay()+6)%7;
+  let pass=0,fail=0,sp=0,cells='';
+  for(let i=0;i<off;i++)cells+='<span></span>';
+  for(let d=1;d<=n;d++){const k=ym+'-'+pad(d);const g=W.filter(r=>r.date===k);const v=agg(g);let cls='d';
+    const gs=S.filter(x=>x.date===k);
+    if(v){const t=tgtW(g);if(v.O>=t){cls+=' ok';pass++;}else{cls+=' ng';fail++;}}else if(gs.length){cls+=' sp';sp++;}
+    if(gs.length&&v)cls+=' hs';
+    if(k===today)cls+=' td';if(k>today&&!gs.length)cls+=' fu';
+    cells+=v||gs.length?`<button class="${cls}" data-day="${k}"><small>${d}</small><b>${v?(v.O*100).toFixed(1):'หยุด'}</b></button>`:`<span class="${cls}"><small>${d}</small><b>${k>today?'':'–'}</b></span>`;}
+  return `<div class="card"><div class="th"><h3>OEE รายวัน · ${thm(ym)}</h3><span class="lgd"><i class="ok"></i>ถึงเป้า ${pass} <i class="ng"></i>ต่ำกว่า ${fail}${sp?` <i class="sp"></i>หยุด ${sp}`:''}</span></div><div class="cal">${WD.map(w=>`<span class="h">${w}</span>`).join('')}${cells}</div><div class="sum">ตัวเลขคือ OEE (%) · เทียบกับเป้าของไลน์ที่บันทึกในวันนั้น · "หยุด" คือไม่มีแผนผลิต ไม่นับใน OEE · "–" คือยังไม่มีบันทึก · แตะวันที่เพื่อดูรายการ</div></div>`;
+}
+let rm='cur';
 function rep(){
-  const days=[6,5,4,3,2,1,0].map(ago);const W=F(recs.filter(r=>days.includes(r.date)));const a=agg(W);
-  let h=`<div class="ttl"><h1>รายงาน</h1><small>7 วันล่าสุด · ${thd(days[0])} – ${thd(today)}</small></div><div class="pad">${lineChips()}${shiftSeg()}`;
-  if(!a)return h+'<div class="card empty">ไม่มีข้อมูลตามตัวกรอง</div>'+syncLine()+'</div>';
-  const vals=days.map(k=>agg(W.filter(r=>r.date===k)));
-  h+=`<div class="card"><h3>OEE รายวัน</h3><div class="trend"><div class="g" style="bottom:${TGT.O*100}%"><span>เป้า ${pc(TGT.O)}</span></div>${vals.map(v=>`<div class="c"><b>${v?(v.O*100).toFixed(0):'–'}</b><i data-h="${v?v.O*100:0}" style="background:${v?col(v.O):'none'}"></i></div>`).join('')}</div><div class="days">${days.map(k=>`<span>${k.slice(8)*1}</span>`).join('')}</div></div>`;
+  const cur=ymOf(today),ym=rm==='cur'?cur:prevYm(cur);
+  const W=F(recs.filter(r=>ymOf(r.date)===ym));const a=agg(W);
+  const ms=`<div class="segc">${[['cur','เดือนนี้ · '+thm(cur)],['prev','เดือนก่อน · '+thm(prevYm(cur))]].map(([k,n])=>`<button class="${rm===k?'on':''}" data-mo="${k}">${n}</button>`).join('')}</div>`;
+  let h=`<div class="ttl"><h1>รายงาน</h1><small>รายวันทั้งเดือน และเทียบรายเดือน</small></div><div class="pad">${lineChips()}${shiftSeg()}${ms}`+calHTML(ym,W,SF(stops.filter(x=>ymOf(x.date)===ym)));
+  if(!a)return h+monthTable()+syncLine()+'</div>';
+  const t=tgtW(W);
   const weak=[['Availability (A)',a.A],['Performance (P)',a.P],['Quality (Q)',a.Q]].sort((x,y)=>x[1]-y[1])[0][0];
-  h+=`<div class="card"><h3>เฉลี่ย 7 วัน · OEE ${pc(a.O)}</h3>${bars(a)}<div class="tgt"><span>ตัวที่ฉุด OEE มากที่สุด</span><b>${weak}</b></div></div>`;
-  h+=planHTML(W)+cellHTML(W)+modelHTML(W);
-  if(fs==='ALL'){const A=agg(W.filter(r=>r.sh==='A')),B=agg(W.filter(r=>r.sh==='B'));
-    h+=`<div class="card"><h3>เทียบกะ</h3><div class="cmp"><div><small>กะ A · ${SH.A.t}</small><b style="color:${A?col(A.O):'inherit'}">${A?pc(A.O):'–'}</b></div><div><small>กะ B · ${SH.B.t}</small><b style="color:${B?col(B.O):'inherit'}">${B?pc(B.O):'–'}</b></div></div></div>`;}
+  h+=`<div class="card"><h3>ทั้งเดือน · OEE ${pc(a.O)}</h3>${bars(a)}<div class="tgt"><span>เป้า ${pc(t)} · ตัวที่ฉุด OEE มากที่สุด</span><b>${weak}</b></div></div>`;
+  h+=planHTML(W)+monthTable()+cellHTML(W)+modelHTML(W);
+  {const cmp2=(title,x,y)=>`<div class="card"><h3>${title}</h3><div class="cmp">${[x,y].map(([lab,v])=>`<div><small>${lab}</small><b style="color:${v?col(v.O):'inherit'}">${v?pc(v.O):'–'}</b><span class="mini">${v?v.n+' รายการ · '+v.tot.toLocaleString()+' ชิ้น':'ไม่มีข้อมูล'}</span></div>`).join('')}</div></div>`;
+    h+=cmp2('เทียบช่วงเช้ากับดึก',['เช้า · '+PER.Day.t,agg(W.filter(r=>r.per==='Day'))],['ดึก · '+PER.Night.t,agg(W.filter(r=>r.per==='Night'))]);}
   return h+`<div class="card"><h3>Pareto เครื่องหยุด (นาที)</h3>${lossHTML(lossOf(W))}</div>`+syncLine()+`</div>`;
 }
+function dayList(k){const g=F(recs).filter(r=>r.date===k);const gs=SF(stops).filter(x=>x.date===k);const v=agg(g);if(!v&&!gs.length)return;const t=v?tgtW(g):0;
+  sheet(`<h3 style="margin:0;font-size:18px">${thd(k)}${v?` · OEE <span style="color:${v.O>=t?'var(--q)':'var(--bad)'}">${pc(v.O)}</span>`:' · ไม่มีแผนผลิต'}</h3>${v?`<small class="calc">เป้า ${pc(t)} · ${v.n} รายการ · ${v.tot.toLocaleString()} ชิ้น · เครื่องหยุด ${v.down} นาที</small>`:''}<div style="margin-top:10px">${g.map(rowHTML).join('')}${gs.map(stopRow).join('')}</div><button class="btn" data-close style="margin-top:14px">ปิด</button>`);}
+function stopDetail(x){if(!x)return;
+  sheet(`<h3 style="margin:0;font-size:18px">ไม่มีแผนผลิต · ${esc(x.reason)}</h3><small class="calc">${esc(x.id)} · ${thd(x.date)}</small>
+  <div class="card" style="padding:4px 16px;margin-top:12px;box-shadow:none;background:var(--soft)"><div class="kv"><span>ไลน์</span><b>${esc(x.line)}${x.cell?' · Cell '+esc(x.cell):LB(x.line)&&LB(x.line).hasCell?' · ทั้งไลน์':''}</b></div><div class="kv"><span>ช่วงเวลา</span><b>${SPER[x.per]||esc(x.per)}</b></div><div class="kv"><span>เหตุผล</span><b>${esc(x.reason)}</b></div>${x.note?`<div class="kv"><span>รายละเอียด</span><b>${esc(x.note)}</b></div>`:''}<div class="kv"><span>ผู้บันทึก</span><b>${esc(x.empName||x.emp)}</b></div></div>
+  <p class="calc">ช่วงนี้ไม่ถูกนับใน OEE เพราะไม่ใช่เวลาที่วางแผนผลิต</p>${isSup()||(canRec()&&x.emp===user.id)?`<button class="btn red" data-delstop="${esc(x.id)}">ยกเลิกรายการนี้</button>`:''}<button class="btn" data-close style="margin-top:8px">ปิด</button>`);}
 function me(){
   const mine=recs.filter(r=>r.emp===user.id);const a=agg(mine);
   return `<div class="ttl"><h1>โปรไฟล์</h1></div><div class="pad"><div class="card prof"><div class="big">${esc(user.n[0]||'?')}</div><h2>${esc(user.n)}</h2><small>${esc(user.r)}</small></div>
-  <div class="card" style="padding:4px 16px"><div class="kv"><span>รหัสพนักงาน</span><b>${esc(user.id)}</b></div><div class="kv"><span>กะตอนนี้</span><b>กะ ${NOW.s} · ${NOW.range}</b></div><div class="kv"><span>กะที่ทำ (7 วัน)</span><b>A ${mine.filter(r=>r.sh==='A').length} · B ${mine.filter(r=>r.sh==='B').length} ครั้ง</b></div><div class="kv"><span>บันทึกของฉัน (7 วัน)</span><b>${mine.length} รายการ</b></div><div class="kv"><span>OEE เฉลี่ยที่บันทึก</span><b>${a?pc(a.O):'–'}</b></div><div class="kv"><span>รอส่ง</span><b>${qGet().length} รายการ</b></div></div>
+  <div class="card" style="padding:4px 16px"><div class="kv"><span>รหัสพนักงาน</span><b>${esc(user.id)}</b></div><div class="kv"><span>ไลน์ที่ดูแล</span><b>${isSup()||!ulines().length?'ทุกไลน์':esc(ulines().join(', '))}</b></div><div class="kv"><span>กะของฉัน</span><b>${user.crew?'กะ '+esc(user.crew):'–'}</b></div><div class="kv"><span>ช่วงเวลาตอนนี้</span><b>${PER[NOW.per].n} · ${NOW.range}</b></div><div class="kv"><span>กะที่ทำ (7 วัน)</span><b>A ${mine.filter(r=>r.sh==='A').length} · B ${mine.filter(r=>r.sh==='B').length} ครั้ง</b></div><div class="kv"><span>บันทึกของฉัน (7 วัน)</span><b>${mine.length} รายการ</b></div><div class="kv"><span>OEE เฉลี่ยที่บันทึก</span><b>${a?pc(a.O):'–'}</b></div><div class="kv"><span>รอส่ง</span><b>${qGet().length} รายการ</b></div></div>
   ${mine.length?`<div class="card" style="padding:4px 14px">${mine.slice(-3).reverse().map(rowHTML).join('')}</div>`:''}
   <button class="btn red" data-logout="1">ออกจากระบบ</button></div>`;
 }
@@ -441,8 +549,13 @@ function animateIn(root){
 function render(fresh){
   if(!user)return;
   const m=$('#main');const y=m.scrollTop;
+  const sx=fresh?[]:[...m.querySelectorAll('.strip,.chips')].map(e=>e.scrollLeft);
   m.innerHTML=`<div class="${fresh?'view':''}">${({home,hist,rep,me})[tab]()}</div>`;
   m.scrollTop=fresh?0:y;
+  const rows=[...m.querySelectorAll('.strip,.chips')];
+  rows.forEach((e,i)=>{e.style.scrollBehavior='auto';if(sx[i]!==undefined)e.scrollLeft=sx[i];});
+  rows.forEach(e=>{const on=e.querySelector('.lc.on,.chip.on');if(!on||on.dataset.fl==='ALL'&&on.classList.contains('chip'))return;
+    const l=on.offsetLeft-e.offsetLeft,r=l+on.offsetWidth;if(l<e.scrollLeft+8||r>e.scrollLeft+e.clientWidth-8)e.scrollLeft=Math.max(0,l-16);});
   $$('#tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('#sb').classList.toggle('dark',tab!=='home');
   animateIn(m);
@@ -450,53 +563,59 @@ function render(fresh){
 function go(t){if(t===tab){$('#main').scrollTop=0;return;}tab=t;render(true);}
 
 /* ---------- login ---------- */
-let pin='',pend=null,ready=false,busy=false;
+let pend=null,ready=false,busy=false;
+const empIn=$('#empIn');
+const normId=v=>String(v).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
 function setMsg(t,err,retry){const m=$('#lgMsg');m.className='lg-msg'+(err?' e':'');m.textContent=t;
-  if(retry){const b=document.createElement('button');b.textContent='ลองใหม่';b.dataset.retry='1';m.append(b);}}
-function pinShow(){$$('#pins i').forEach((e,i)=>{e.textContent=pin[i]||'';e.classList.toggle('f',i<pin.length)});$('#lgGo').disabled=!pend;}
-async function verify(){
-  busy=true;setMsg('กำลังตรวจสอบรหัส…');
-  try{const e=await api('login',{empId:pin});pend={id:e.id,n:e.name,r:e.role};setMsg(pend.n+' · '+pend.r+' · เข้ากะ '+NOW.s+' ('+NOW.range+')');}
-  catch(err){
-    if(err.server){$('#pins').classList.add('bad');setMsg('ไม่พบรหัสพนักงานนี้ ลองใหม่อีกครั้ง',true);
-      setTimeout(()=>{$('#pins').classList.remove('bad');pin='';pinShow();},600);}
+  if(retry){const b=document.createElement('button');b.type='button';b.textContent='ลองใหม่';b.dataset.retry='1';m.append(b);}}
+function lgState(){const b=$('#lgGo');b.disabled=!ready||busy||empIn.value.length<4;b.textContent=busy?'กำลังตรวจสอบ…':'เข้าสู่ระบบ';}
+async function tryLogin(){
+  if(user||!ready||busy||empIn.value.length<4)return;
+  busy=true;setMsg('');lgState();
+  try{const e=await api('login',{empId:empIn.value});pend={id:e.id,n:e.name,r:e.role,crew:e.crew||'',lines:e.lines||(e.line?[e.line]:[]),line:e.line||''};busy=false;login();}
+  catch(err){busy=false;
+    if(err.server){empIn.classList.add('bad');setMsg(/ไม่พบ/.test(err.message)?'ไม่พบรหัสพนักงานนี้ ตรวจแล้วลองใหม่':err.message,true);
+      setTimeout(()=>empIn.classList.remove('bad'),500);empIn.select();}
     else setMsg('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',true,true);
   }
-  busy=false;pinShow();
+  lgState();
 }
-function key(k){if(user||busy||!ready)return;if(k==='c')pin='';else if(k==='b')pin=pin.slice(0,-1);else if(/^\d$/.test(k)&&pin.length<6)pin+=k;
-  pend=null;pinShow();if(pin.length===6)verify();else setMsg('');}
-function login(){if(!pend)return;user=pend;tab='home';fl='ALL';fs='ALL';fc='ALL';ls.set('oee_user',user);
+empIn.addEventListener('input',()=>{const v=normId(empIn.value);if(v!==empIn.value)empIn.value=v;setMsg('');lgState();});
+$('#lgForm').addEventListener('submit',e=>{e.preventDefault();tryLogin();});
+function login(){if(!pend)return;user=pend;tab='home';{const ul=ulines().filter(x=>LB(x));fl=ul.length===1?ul[0]:'ALL';}fs='ALL';fc='ALL';ls.set('oee_user',user);empIn.blur();
   render(true);$('#login').classList.add('out');setTimeout(()=>toast('ยินดีต้อนรับ คุณ'+user.n.split(' ')[0]),350);loadRecs();flush();}
-function logout(){user=null;pin='';pend=null;ls.del('oee_user');pinShow();setMsg('');$('#login').classList.remove('out');}
+function logout(){user=null;pend=null;ls.del('oee_user');empIn.value='';setMsg('');lgState();$('#login').classList.remove('out');}
 
 /* ---------- entry ---------- */
 function autoPick(d){const L=LB(d.line);if(!L||!L.models)return;const ms=Object.keys(L.models);if(!ms.includes(d.model)){d.model=ms.length===1?ms[0]:'';d.item='';}
   if(d.model){const vs=L.models[d.model].map(p=>p[0]);if(!vs.includes(d.item))d.item=vs.length===1?vs[0]:'';}else d.item='';
-  if(L.cells.length===1&&!d.cell)d.cell=L.cells[0];}
-function cellPick(d){const L=LB(d.line);if(!L||!L.cells)return'';const ms=Object.keys(L.models),vs=d.model?L.models[d.model].map(p=>p[0]):[];
+  if(!L.hasCell)d.cell='';else if(L.cells.length===1&&!d.cell)d.cell=L.cells[0];}
+function cellPick(d){const L=LB(d.line);if(!L||!L.models)return'';const ms=Object.keys(L.models),vs=d.model?L.models[d.model].map(p=>p[0]):[];
   const g=n=>`style="grid-template-columns:repeat(${Math.max(n,2)},minmax(0,1fr))"`;
   const b=(k,v,t)=>`<button data-k="${k}" data-val="${esc(v)}" class="${d[k]===v?'on':''}">${t}</button>`;
-  return `<div class="sub">Cell</div><div class="seg" ${g(L.cells.length)}>${L.cells.map(c=>b('cell',c,'Cell '+esc(c))).join('')}</div><div class="sub">Model</div><div class="seg" ${g(ms.length)}>${ms.map(m=>b('model',m,esc(m))).join('')}</div>${d.model?`<div class="sub">รหัสของ ${esc(d.model)}</div><div class="seg" ${g(vs.length)}>${vs.map(v=>b('item',v,esc(v)+'<small>C/T '+ctOf(d.line,d.model,v)+' วิ</small>')).join('')}</div>`:''}`;}
+  return `${L.hasCell?`<div class="sub">Cell</div><div class="seg" ${g(L.cells.length)}>${L.cells.map(c=>b('cell',c,'Cell '+esc(c))).join('')}</div>`:''}<div class="sub">Model</div><div class="seg" ${g(ms.length)}>${ms.map(m=>b('model',m,esc(m))).join('')}</div>${d.model?`<div class="sub">รหัสของ ${esc(d.model)}</div><div class="seg" ${g(vs.length)}>${vs.map(v=>b('item',v,esc(v)+'<small>C/T '+ctOf(d.line,d.model,v)+' วิ</small>')).join('')}</div>`:''}`;}
 function newDraft(){const last=ls.get('oee_last_entry',{});
-  const line=fl!=='ALL'?fl:(LB(last.line)?last.line:'');const L=LB(line);const same=!!(L&&last.line===line);
-  const d={date:today,line,cell:same?(last.cell||''):'',model:same?(last.model||''):'',item:same?(last.item||''):'',sh:NOW.s,hrs:NOW.ot?10.33:7.83,downs:[],ct:L?L.ct:'',total:'',ng:''};autoPick(d);if(d.item)d.ct=ctOf(d.line,d.model,d.item);return d;}
+  const line=defLine();const L=LB(line);const same=!!(L&&last.line===line);
+  const d={date:today,line,cell:same?(last.cell||''):'',model:same?(last.model||''):'',item:same?(last.item||''):'',sh:user.crew||last.sh||'',per:NOW.per,hrs:NOW.ot?10.33:7.83,downs:[],ct:L?L.ct:'',total:'',ng:''};autoPick(d);if(d.item)d.ct=ctOf(d.line,d.model,d.item);return d;}
 function check(){const d=draft;const r={...d,hrs:+d.hrs||0,ct:+d.ct||0,total:+d.total||0,ng:+d.ng||0};r.ot=r.hrs>8;const c=calc(r);
-  const ok=[!!d.line&&!!(d.cell&&d.model&&d.item),!!d.sh,r.hrs>0&&r.hrs<=24,true,r.ct>0&&r.total>0&&r.ng>=0];const errs=[];
+  const LL=LB(d.line);const hasT=d.total!==''&&d.total!==null&&d.total!==undefined;const ok=[!!d.line&&!!((d.cell||(LL&&!LL.hasCell))&&d.model&&d.item),!!d.sh&&!!d.per,r.hrs>0&&r.hrs<=24,true,r.ct>0&&hasT&&r.total>=0&&r.ng>=0];const errs=[];
+  if(hasT&&r.total===0&&c.down===0)errs.push('ยอดผลิต 0 (ไลน์จอด) ต้องใส่เวลาเครื่องหยุดและสาเหตุ');
   if(c.down>c.plan)errs.push('เวลาเครื่องหยุดมากกว่าเวลาตามแผน');
   if(r.ng>r.total)errs.push('ของเสียมากกว่ายอดผลิต');
   if(c.P>1.001)errs.push('Performance เกิน 100% ตรวจ Cycle time หรือยอดผลิต');
   if(d.date>today)errs.push('วันที่ผลิตเป็นวันในอนาคต');
-  const dup=recs.find(x=>x.date===d.date&&x.line===d.line&&x.sh===d.sh&&(x.cell||'')===(d.cell||'')&&(x.model||'')===(d.model||'')&&(x.item||'')===(d.item||''));
-  if(dup)errs.push(`${d.line} Cell ${d.cell} ${d.model}-${d.item} กะ ${d.sh} วันที่ ${thd(d.date)} บันทึกแล้ว (${dup.id})`);
+  const dup=recs.find(x=>x.id!==editId&&x.date===d.date&&x.line===d.line&&(x.per||'')===(d.per||'')&&(x.cell||'')===(d.cell||'')&&(x.model||'')===(d.model||'')&&(x.item||'')===(d.item||''));
+  if(dup)errs.push(`${d.line}${d.cell?' Cell '+d.cell:''} ${d.model}-${d.item} ช่วง${perOf(d.per).n} วันที่ ${thd(d.date)} บันทึกแล้ว (${dup.id})`);
+  const sh=d.line&&stopAt(d.date,d.line,d.cell,d.per);if(sh)errs.push(`ช่วงนี้บันทึกไม่มีแผนผลิตไว้แล้ว (${sh.reason})`);
   return {r,c,ok,errs};}
 const stp=(f,v,step,ex='')=>`<div class="stp"><button data-st="${f}" data-d="-${step}" aria-label="ลด">−</button><input ${ex} type="number" inputmode="numeric" value="${esc(v)}"><button data-st="${f}" data-d="${step}" aria-label="เพิ่ม">+</button></div>`;
 function form(){
   const d=draft;const n=i=>`<span class="num" data-n="${i}">${i+1}</span>`;
-  return `<div class="card"><div class="step">${n(0)}<div><h3>ไลน์ · Cell · Model</h3><div class="seg" style="grid-template-columns:repeat(${Math.max(LINES.length,2)},minmax(0,1fr))">${LINES.map(l=>`<button data-k="line" data-val="${esc(l.id)}" class="${d.line===l.id?'on':''}">${esc(l.id).replace('-','<br>')}</button>`).join('')}</div>${cellPick(d)}</div></div></div>
+  return `<div class="card"><div class="step">${n(0)}<div><h3>ไลน์ · Cell · Model</h3><div class="seg" style="grid-template-columns:repeat(${Math.max(myLines().length,2)},minmax(0,1fr))">${myLines().map(l=>`<button data-k="line" data-val="${esc(l.id)}" class="${d.line===l.id?'on':''}">${esc(l.id).replace('-','<br>')}</button>`).join('')}</div>${cellPick(d)}</div></div></div>
   <div class="card"><div class="step">${n(1)}<div><h3>วันที่และกะ</h3>
     <label class="in" style="margin-bottom:10px">วันที่ผลิต<input id="f_date" data-f="date" type="date" max="${today}" value="${d.date}"></label>
-    <div class="seg c2">${['A','B'].map(s=>`<button data-k="sh" data-val="${s}" class="${d.sh===s?'on':''}">กะ ${s}<small>${SH[s].t}</small></button>`).join('')}</div>
+    <div class="sub" style="margin-top:0">ช่วงเวลา</div><div class="seg c2">${['Day','Night'].map(p=>`<button data-k="per" data-val="${p}" class="${d.per===p?'on':''}">${PER[p].n}<small>${PER[p].t}</small></button>`).join('')}</div>
+    <div class="sub">กะ (ทีม)</div><div class="seg c2">${['A','B'].map(s=>`<button data-k="sh" data-val="${s}" class="${d.sh===s?'on':''}">กะ ${s}</button>`).join('')}</div>
     </div></div></div>
   <div class="card"><div class="step">${n(2)}<div><h3>เวลาทำงานตามแผน</h3>
     <label class="in">เวลาทำงานหลังหักพัก (ชั่วโมง)${stp('hrs',h2(d.hrs),0.25,'id="f_hrs" data-f="hrs" inputmode="decimal" step="0.01"')}</label><div class="sum" id="planSum"></div></div></div></div>
@@ -510,27 +629,66 @@ function form(){
     <div class="sum" id="prodSum"></div></div></div></div>
   <div class="sample">ผู้บันทึก: ${esc(user.n)} (${esc(user.id)})</div>`;
 }
-function live(){
+const d0=r=>draft.total!==''&&r.ct>0&&c0(r);const c0=r=>calc(r).plan>0;
+function live(){if(mode==='stop'){liveStop();return;}
   const {r,c,ok,errs}=check();const done=ok.filter(Boolean).length;
   $$('#form .num').forEach(e=>e.classList.toggle('ok',ok[+e.dataset.n]));
   $('#prog').style.width=done/5*100+'%';
   const ps=$('#planSum');
   if(ps)ps.innerHTML=`<b>${h2(r.hrs)}</b> ชม. = <b>${c.plan}</b> นาที${r.ot?' (มี OT)':''} · หยุด <b>${c.down}</b> · เดินจริง <b>${c.run}</b> นาที<br>กรอกเวลาจริงหลังหักพักแล้ว เช่น 7.83 · 7.42 (ปกติ) หรือ 10.33 · 9.92 (ปกติ + OT)`;
-  const pd=$('#prodSum');if(pd)pd.innerHTML=`แผน <b>${r.ct?planOf(r).toLocaleString():'–'}</b> ชิ้น (เป้า P ${pc(TGT.P)}) · ควรผลิตได้ <b>${r.ct?Math.floor(c.run*60/r.ct).toLocaleString():'–'}</b> ชิ้น · ของดี <b>${Math.max(0,r.total-r.ng).toLocaleString()}</b> ชิ้น`;
+  const pd=$('#prodSum');if(pd)pd.innerHTML=`แผน <b>${r.ct?planOf(r).toLocaleString():'–'}</b> ชิ้น (เป้า P ${pc(tOf(draft.line).P)}) · ควรผลิตได้ <b>${r.ct?Math.floor(c.run*60/r.ct).toLocaleString():'–'}</b> ชิ้น · ของดี <b>${Math.max(0,r.total-r.ng).toLocaleString()}</b> ชิ้น`;
   const ng=$('#l_ng');if(ng)ng.classList.toggle('err',r.ng>r.total);
-  const miss=[draft.line?'เลือก Cell / Model / รหัส':'เลือกไลน์','เลือกกะ','เวลาทำงาน','','กรอกยอดผลิตและ Cycle time'].filter((t,i)=>!ok[i]&&t);
+  if(pd&&draft.total!==''&&r.total===0)pd.innerHTML+='<br><b style="color:var(--bad)">ยอดผลิต 0 = ไลน์จอด · นับ A = 0% และ OEE = 0% · ใส่สาเหตุในเครื่องหยุดให้ครบตามเวลาที่จอด</b>';
+  const miss=[draft.line?(LB(draft.line)&&LB(draft.line).hasCell?'เลือก Cell / Model / รหัส':'เลือก Model / รหัส'):'เลือกไลน์','เลือกช่วงเวลาและกะ','เวลาทำงาน','','กรอกยอดผลิตและ Cycle time'].filter((t,i)=>!ok[i]&&t);
   const can=!miss.length&&!errs.length&&!saving;
   const msg=srvErr||(errs.length?errs.join(' · '):miss.length?'ยังขาด: '+miss.join(', '):'');
-  $('#live').innerHTML=`<div class="lr"><div class="o">${c.run&&r.total?pc(c.O):'–'}<small>OEE</small></div><div class="apq"><span>A <b>${pc(c.A)}</b></span><span>P <b>${pc(Math.min(c.P,9.99))}</b></span><span>Q <b>${pc(c.Q)}</b></span></div><button class="sv" id="save" ${can?'':'disabled'}>${saving?'กำลังบันทึก…':'บันทึก'}</button></div><div class="ms${srvErr?' e':''}">${esc(msg)}</div>`;
+  $('#live').innerHTML=`<div class="lr"><div class="o">${d0(r)?pc(c.O):'–'}<small>OEE</small></div><div class="apq"><span>A <b>${pc(c.A)}</b></span><span>P <b>${pc(Math.min(c.P,9.99))}</b></span><span>Q <b>${pc(c.Q)}</b></span></div><button class="sv" id="save" ${can?'':'disabled'}>${saving?'กำลังบันทึก…':'บันทึก'}</button></div><div class="ms${srvErr?' e':''}">${esc(msg)}</div>`;
 }
-function drawForm(){const f=$('#form'),y=f.scrollTop;f.innerHTML=form();f.scrollTop=y;live();}
-function openEntry(){if(!LINES.length){toast('ยังโหลดข้อมูลไลน์ไม่ได้','warn');return;}draft=newDraft();srvErr='';$('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
-function closeEntry(){$('#entry').classList.remove('open');}
+const modeSeg=()=>`<div class="segc">${[['prod','บันทึกการผลิต'],['stop','ไม่มีแผนผลิต']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-mode="${k}">${n}</button>`).join('')}</div>`;
+function drawForm(){const f=$('#form'),y=f.scrollTop;f.innerHTML=(editId?'':modeSeg())+(mode==='stop'?stopForm():form());f.scrollTop=y;$('#mTitle').textContent=editId?'แก้ไข '+editId:mode==='stop'?'บันทึกไม่มีแผนผลิต':'บันทึกการผลิต';live();}
+function newStop(){const line=defLine();return {date:today,line,cell:'',per:'All',reason:'',note:''};}
+function stopCheck(){const d=sdraft;const ok=[!!d.line,!!d.date&&!!d.per,!!d.reason&&(!/อื่น/.test(d.reason)||!!String(d.note).trim())];const errs=[];
+  if(d.line){const hs=stopAt(d.date,d.line,d.cell,d.per);if(hs)errs.push(`บันทึกไม่มีแผนผลิตช่วงนี้ไว้แล้ว (${hs.reason})`);
+    const hr=recs.find(r=>r.date===d.date&&r.line===d.line&&ovCell(r.cell,d.cell)&&ovPer(r.per,d.per));if(hr)errs.push(`ช่วงนี้มีบันทึกการผลิตแล้ว (${hr.id})`);}
+  return {ok,errs};}
+function stopForm(){const d=sdraft;const L=LB(d.line);const n=i=>`<span class="num" data-n="${i}">${i+1}</span>`;
+  const b=(k,v,t)=>`<button data-sk="${k}" data-val="${esc(v)}" class="${d[k]===v?'on':''}">${t}</button>`;
+  const g=x=>`style="grid-template-columns:repeat(${x},minmax(0,1fr))"`;
+  return `<div class="card"><div class="step">${n(0)}<div><h3>ไลน์</h3><div class="seg" ${g(Math.max(myLines().length,2))}>${myLines().map(l=>b('line',l.id,esc(l.id).replace('-','<br>'))).join('')}</div>
+    ${L&&L.hasCell?`<div class="sub">Cell</div><div class="seg" ${g(L.cells.length+1)}>${b('cell','','ทั้งไลน์')}${L.cells.map(c=>b('cell',c,'Cell '+esc(c))).join('')}</div>`:''}</div></div></div>
+  <div class="card"><div class="step">${n(1)}<div><h3>วันที่และช่วงเวลา</h3>
+    <label class="in" style="margin-bottom:10px">วันที่<input data-sf="date" type="date" value="${d.date}"></label>
+    <div class="seg" ${g(3)}>${b('per','All','ทั้งวัน')}${b('per','Day','เช้า<small>'+PER.Day.t+'</small>')}${b('per','Night','ดึก<small>'+PER.Night.t+'</small>')}</div></div></div></div>
+  <div class="card"><div class="step">${n(2)}<div><h3>เหตุผล</h3><div class="seg c2">${STOPR.map(r=>b('reason',r,esc(r))).join('')}</div>
+    <label class="in" style="margin-top:10px">รายละเอียด${/อื่น/.test(d.reason)?' (ต้องใส่)':' (ไม่บังคับ)'}<input data-sf="note" type="text" maxlength="200" value="${esc(d.note)}" placeholder="เช่น PM เปลี่ยนน้ำมันไฮดรอลิก" style="font-size:16px;font-weight:500"></label></div></div></div>
+  <div class="sum" style="padding:0 6px">ช่วงที่บันทึกไม่มีแผนผลิตจะไม่ถูกนับใน OEE · ถ้า PM ไม่กี่ชั่วโมงในกะที่ยังผลิต ให้หักออกจาก "เวลาทำงานตามแผน" ในบันทึกการผลิตแทน · ถ้ามีแผนผลิตแต่ไลน์จอด ให้บันทึกการผลิตยอด 0 พร้อมเครื่องหยุด</div>
+  <div class="sample">ผู้บันทึก: ${esc(user.n)} (${esc(user.id)})</div>`;}
+function liveStop(){const {ok,errs}=stopCheck();$$('#form .num').forEach(e=>e.classList.toggle('ok',ok[+e.dataset.n]));$('#prog').style.width=ok.filter(Boolean).length/3*100+'%';
+  const miss=['เลือกไลน์','เลือกวันที่และช่วงเวลา',/อื่น/.test(sdraft.reason)?'ใส่รายละเอียด':'เลือกเหตุผล'].filter((t,i)=>!ok[i]);
+  const can=!miss.length&&!errs.length&&!saving;const msg=srvErr||(errs.length?errs.join(' · '):miss.length?'ยังขาด: '+miss.join(', '):'');
+  $('#live').innerHTML=`<div class="lr"><div class="o" style="font-size:18px">ไม่นับ<small>ใน OEE</small></div><div class="apq"><span>${sdraft.line?esc(sdraft.line)+(sdraft.cell?' · Cell '+esc(sdraft.cell):''):'–'} · ${SPER[sdraft.per]}</span></div><button class="sv" id="saveStop" ${can?'':'disabled'}>${saving?'กำลังบันทึก…':'บันทึก'}</button></div><div class="ms${srvErr?' e':''}">${esc(msg)}</div>`;}
+async function saveStop(){const {ok,errs}=stopCheck();if(errs.length||ok.includes(false)||saving)return;
+  const stop={date:sdraft.date,line:sdraft.line,cell:sdraft.cell,per:sdraft.per,reason:sdraft.reason,note:String(sdraft.note).trim()};
+  saving=true;srvErr='';liveStop();
+  try{const sv=await api('saveStop',{empId:user.id,stop});stops.push(sv);saving=false;closeEntry();fl=stop.line;tab='home';render(true);toast(`บันทึกไม่มีแผนผลิต ${sv.id} แล้ว`);}
+  catch(e){saving=false;
+    if(e.server){srvErr=/ไม่รู้จักคำสั่ง/.test(e.message)?'ระบบยังไม่รองรับ ต้องอัปเดต Code.gs ก่อน':e.message;liveStop();}
+    else{const q=qGet();q.push({kind:'stop',empId:user.id,stop,at:Date.now()});qSet(q);closeEntry();netOk=false;render(true);toast('ยังส่งไม่ได้ บันทึกไว้ในเครื่องแล้ว จะส่งให้อัตโนมัติ','warn',4000);}}}
+function openEntry(){if(!LINES.length){toast('ยังโหลดข้อมูลไลน์ไม่ได้','warn');return;}if(!canRec()){toast('บทบาท '+(user.r||'-')+' ดูข้อมูลได้อย่างเดียว','warn',3000);return;}editId=null;mode='prod';draft=newDraft();sdraft=newStop();srvErr='';$('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
+function closeEntry(){$('#entry').classList.remove('open');editId=null;}
+function openEdit(r){if(!r||!canEdit(r))return;$$('.sheet').forEach(x=>x.remove());editId=r.id;mode='prod';srvErr='';
+  draft={date:r.date,line:r.line,cell:r.cell||'',model:r.model,item:r.item,sh:r.sh,per:r.per||'Day',hrs:r.hrs,ct:r.ct,total:String(r.total),ng:String(r.ng||''),downs:(r.downs||[]).map(x=>({r:x.r,m:x.m}))};
+  $('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
 async function save(){
   const {r,c,ok,errs}=check();if(errs.length||ok.includes(false)||saving)return;
-  const record={date:draft.date,line:draft.line,cell:draft.cell,model:draft.model,item:draft.item,sh:draft.sh,hrs:r.hrs,ct:r.ct,total:r.total,ng:r.ng,downs:draft.downs.map(x=>({r:x.r,m:+x.m||0})).filter(x=>x.m>0)};
-  const remember=()=>ls.set('oee_last_entry',{line:record.line,cell:record.cell,model:record.model,item:record.item});
+  const record={date:draft.date,line:draft.line,cell:draft.cell,model:draft.model,item:draft.item,sh:draft.sh,per:draft.per,hrs:r.hrs,ct:r.ct,total:r.total,ng:r.ng,downs:draft.downs.map(x=>({r:x.r,m:+x.m||0})).filter(x=>x.m>0)};
+  const remember=()=>ls.set('oee_last_entry',{line:record.line,cell:record.cell,model:record.model,item:record.item,sh:record.sh});
   saving=true;srvErr='';live();
+  if(editId){const id=editId;
+    try{const sv=await api('updateRecord',{empId:user.id,recordId:id,record});const i=recs.findIndex(x=>x.id===id);if(i>=0)recs[i]=sv;else recs.push(sv);
+      saving=false;closeEntry();render(false);detail(sv);toast('แก้ไข '+id+' แล้ว');}
+    catch(e){saving=false;srvErr=e.server?(/ไม่รู้จักคำสั่ง/.test(e.message)?'ระบบยังไม่รองรับการแก้ไข ต้องอัปเดต Code.gs ก่อน':e.message):'ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อแก้ไข';live();}
+    return;}
   try{
     const sv=await api('saveRecord',{empId:user.id,record});
     recs.push(sv);remember();saving=false;closeEntry();fl=record.line;tab='home';render(true);
@@ -550,39 +708,78 @@ function sheet(html){const s=document.createElement('div');s.className='sheet';s
   s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))close();
     if(e.target.closest('[data-yes]')){close();logout();}});
   $('#scr').appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('open')));animateIn(s);}
-function detail(r){if(!r)return;const c=calc(r);const S=shOf(r.sh);
-  sheet(`<h3 style="margin:0;font-size:18px">${esc(lnm(r))} · กะ ${esc(r.sh)}${r.ot?'<span class="tag">OT</span>':''}</h3><small class="calc">${esc(r.id)} · ${thd(r.date)}${r.model?' · Model '+esc(mdl(r)):''} · ${esc(ename(r))} · ${S.t}${r.ot?' + OT '+S.ot:''}</small>
-  <div class="hero" style="margin-top:14px">${ring(c.O)}<div>${bars(c)}</div></div>
-  <div class="calc" style="margin-top:12px;background:var(--soft);border-radius:12px;padding:10px 12px">เวลาทำงาน <b>${h2(r.hrs)}</b> ชม. = <b>${c.plan}</b> นาที<br>A = เดินจริง <b>${c.run}</b> ÷ <b>${c.plan}</b> นาที<br>P = (<b>${r.ct}</b> วิ × <b>${r.total.toLocaleString()}</b> ชิ้น ÷ 60) ÷ <b>${c.run}</b> นาที<br>Q = ของดี <b>${(r.total-r.ng).toLocaleString()}</b> ÷ <b>${r.total.toLocaleString()}</b> ชิ้น<br>แผน <b>${planOf(r).toLocaleString()}</b> ชิ้น · ผลิตได้ <b>${r.total.toLocaleString()}</b> · ต่างจากแผน <b style="color:${r.total>=planOf(r)?'var(--q)':'var(--bad)'}">${(r.total-planOf(r)>0?'+':'')+(r.total-planOf(r))}</b></div>
-  <h3 style="margin:16px 0 10px">เครื่องหยุด ${c.down} นาที</h3>${lossHTML(lossOf([r]))}<div class="calc" style="margin-top:12px">ตรวจสอบโดย: <b>${r.chk?esc(r.chk):'ยังไม่ตรวจ'}</b></div>${!r.chk&&user.r==='Line Leader'?`<button class="btn pri" data-chk="${esc(r.id)}" style="margin-top:10px">ยืนยันตรวจสอบ</button>`:''}<button class="btn" data-close style="margin-top:14px">ปิด</button>`);}
+function detail(r){if(!r)return;const c=calc(r);const S=perOf(r.per);const t=tRec(r);
+  const pn=PART[[r.line,r.cell||'',r.model,r.item].join('|')]||'';
+  const plan=planOf(r),diff=r.total-plan,fg=plan?r.total/plan:0;
+  const ideal=r.ct*r.total/60,good=r.ct*(r.total-r.ng)/60,ql=r.ct*r.ng/60,sl=Math.max(0,c.run-ideal),lost=c.down+sl+ql;
+  const seg=[['ผลิตงานดี',good,'var(--q)'],['เครื่องหยุด (A)',c.down,'var(--bad)'],['เดินช้ากว่า C/T (P)',sl,'var(--p)'],['งานเสีย NG (Q)',ql,'#8b5cf6']];
+  const m1=x=>Math.round(x);
+  const cmp=(k,n,v,tv)=>{const d=(v-tv)*100;return `<div class="kv"><span>${k} · ${n}</span><b>${pc(v)} <small style="color:${d>=0?'var(--q)':'var(--bad)'};font-weight:600">${d>=0?'▲ +':'▼ '}${d.toFixed(1)}</small></b></div>`;};
+  const dl=lossOf([r]);
+  sheet(`<h3 style="margin:0;font-size:18px">${esc(lnm(r))} · ${shTxt(r)}${r.ot?'<span class="tag">OT</span>':''}</h3>
+  <small class="calc">${thd(r.date)} · ${S.t}${r.ot?' + OT '+S.ot:''} · ${esc(r.id)}</small>
+  <div class="calc">รหัส <b>${esc(mdl(r))}</b>${pn?' · Part No. <b>'+esc(pn)+'</b>':''} · C/T <b>${r.ct}</b> วิ</div>
+  <div class="calc">บันทึกโดย <b>${esc(ename(r))}</b>${r.ts?' · '+dtm(r.ts):''}${r.editedBy?` · แก้ไขล่าสุดโดย <b>${esc(r.editedBy)}</b> ${dtm(r.editedAt)}`:''}</div>
+
+  <div class="hero" style="margin-top:12px">${ring(c.O,t)}<div>${bars(c)}</div></div>
+  <div class="tgt"><span>เป้า ${esc(r.lineType||typeOf(r.line))} OEE ${pc(t.O)}</span><b style="color:${col(c.O,t)}">${c.O>=t.O?'ผ่านเป้า':'ต่ำกว่าเป้า '+((t.O-c.O)*100).toFixed(1)+' จุด'}</b></div>
+
+  <div class="dsec"><h4>แผนเทียบผลิตจริง</h4><div class="kpis" style="margin:0"><div class="kpi"><small>แผน</small><b>${plan.toLocaleString()}</b></div><div class="kpi"><small>ผลิตได้</small><b>${r.total.toLocaleString()}</b></div><div class="kpi"><small>ต่างจากแผน</small><b style="color:${diff>=0?'var(--q)':'var(--bad)'}">${diff>0?'+':''}${diff.toLocaleString()}</b></div></div>
+  <div class="calc" style="margin-top:6px">%FG ต่อแผน <b style="color:${fg>=1?'var(--q)':'var(--bad)'}">${(fg*100).toFixed(1)}%</b> · ของเสีย <b>${r.ng}</b> ชิ้น (${r.total?(r.ng/r.total*100).toFixed(2):'0.00'}%)</div></div>
+
+  <div class="dsec"><h4>เวลาที่เสียไป ${m1(lost)} จาก ${c.plan} นาที</h4><div class="lbar">${seg.filter(x=>x[1]>0.4).map(([n,v,cl])=>`<i style="width:${v/c.plan*100}%;background:${cl}"></i>`).join('')}</div>
+  <div class="lgrid">${seg.map(([n,v,cl])=>`<span style="--c:${cl}">${n} <b>${m1(v)}</b> น.</span>`).join('')}</div></div>
+
+  <div class="dsec"><h4>เครื่องหยุด ${c.down} นาที</h4>${dl.length?lossHTML(dl):'<div class="calc">ไม่มีเครื่องหยุด</div>'}</div>
+
+
+  <div class="dsec"><h4>สถานะ</h4><div class="calc">ตรวจสอบโดย: <b>${r.chk?esc(r.chk)+(r.chkAt?' · '+dtm(r.chkAt):''):'ยังไม่ตรวจ'}</b>${!r.chk&&!isSup()?' · รอ Supervisor ตรวจ':''}</div>
+  ${!r.chk&&isSup()?`<button class="btn pri" data-chk="${esc(r.id)}" style="margin-top:10px">ยืนยันตรวจสอบ</button>`:''}
+  ${canEdit(r)?`<div class="cmp" style="margin-top:10px"><button class="btn" data-edit="${esc(r.id)}">แก้ไข</button><button class="btn red" data-del="${esc(r.id)}">ลบรายการ</button></div>`:r.chk&&canRec()?'<div class="calc" style="margin-top:6px">ตรวจสอบแล้ว ถ้าต้องแก้ให้ Supervisor เป็นคนแก้</div>':''}</div>
+  <button class="btn" data-close style="margin-top:14px">ปิด</button>`);}
 function toast(t,kind,ms=2400){$$('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast'+(kind?' '+kind:'');
   e.innerHTML=kind?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17v.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>';
   e.append(document.createTextNode(t));$('#scr').appendChild(e);setTimeout(()=>{e.classList.add('hide');setTimeout(()=>e.remove(),300)},ms);}
+function askDel(kind,id){sheet(`<h3 style="margin:0 0 6px;font-size:18px">ลบ${kind==='stop'?'รายการไม่มีแผนผลิต':'รายการ'} ${esc(id)}?</h3><p class="calc" style="margin:0 0 14px">ลบแล้วข้อมูลหายจากรายงาน ระบบเก็บประวัติการลบไว้ในแท็บ EditLog</p><button class="btn red" data-delok="${kind}|${esc(id)}">ลบ</button><button class="btn" data-close style="margin-top:8px">ยกเลิก</button>`);}
+async function doDel(v,btn){const [kind,id]=v.split('|');btn.disabled=true;btn.textContent='กำลังลบ…';
+  try{await api(kind==='stop'?'deleteStop':'deleteRecord',kind==='stop'?{empId:user.id,stopId:id}:{empId:user.id,recordId:id});
+    if(kind==='stop')stops=stops.filter(x=>x.id!==id);else recs=recs.filter(x=>x.id!==id);
+    $$('.sheet').forEach(x=>x.remove());render(false);toast('ลบ '+id+' แล้ว');}
+  catch(e){btn.disabled=false;btn.textContent='ลบ';toast(e.server?(/ไม่รู้จักคำสั่ง/.test(e.message)?'ต้องอัปเดต Code.gs ก่อน':e.message):'ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อลบ','err',3500);}}
 async function doCheck(id,btn){
-  const rr=recs.find(x=>x.id===id);if(!rr||user.r!=='Line Leader')return;
+  const rr=recs.find(x=>x.id===id);if(!rr||!isSup())return;
   btn.disabled=true;btn.textContent='กำลังบันทึก…';
-  try{const res=await api('checkRecord',{empId:user.id,recordId:id});rr.chk=res.chk;$$('.sheet').forEach(x=>x.remove());render(false);detail(rr);toast('ตรวจสอบ '+id+' แล้ว');}
+  try{const res=await api('checkRecord',{empId:user.id,recordId:id});rr.chk=res.chk;rr.chkAt=new Date().toISOString();$$('.sheet').forEach(x=>x.remove());render(false);detail(rr);toast('ตรวจสอบ '+id+' แล้ว');}
   catch(e){btn.disabled=false;btn.textContent='ยืนยันตรวจสอบ';toast(e.server?e.message:'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง','err',3500);}
 }
 
 /* ---------- events ---------- */
 $('#scr').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const D=t.dataset;
-  if(D.key){key(D.key);return;}
-  if(D.retry){boot();return;}
-  if(t.id==='lgGo'){login();return;}
+  if(D.retry){if(ready)tryLogin();else boot();return;}
+  if(t.id==='lgGo')return;
   if(D.tab){go(D.tab);return;}
   if(D.open){openEntry();return;}
   if(D.sync){loadRecs();flush();render(false);return;}
   if(D.flush){flush(true);return;}
-  if(D.fl){fl=D.fl;if(fl!=='ALL'&&!LB(fl))fl='ALL';render(false);return;}
+  if(D.fl){fl=D.fl;if(fl!=='ALL'&&!LB(fl))fl='ALL';if(fl!=='ALL'&&!LB(fl).hasCell)fc='ALL';render(false);return;}
   if(D.fc){fc=D.fc;render(false);return;}
   if(D.fs){fs=D.fs;render(false);return;}
+  if(D.mo){rm=D.mo;render(false);return;}
+  if(D.day){dayList(D.day);return;}
   if(D.chk){doCheck(D.chk,t);return;}
+  if(D.edit){openEdit(recs.find(x=>x.id===D.edit));return;}
+  if(D.del){$$('.sheet').forEach(x=>x.remove());askDel('rec',D.del);return;}
+  if(D.delstop){$$('.sheet').forEach(x=>x.remove());askDel('stop',D.delstop);return;}
+  if(D.delok){doDel(D.delok,t);return;}
   if(D.id){detail(recs.find(r=>r.id===D.id));return;}
+  if(D.sid){stopDetail(stops.find(x=>x.id===D.sid));return;}
   if(D.logout){sheet(`<h3 style="margin:0 0 6px;font-size:18px">ออกจากระบบ?</h3><p class="calc" style="margin:0 0 14px">ข้อมูลที่บันทึกแล้วจะไม่หายไป${qGet().length?' และรายการที่รอส่งยังอยู่ในเครื่องนี้':''}</p><button class="btn red" data-yes>ออกจากระบบ</button><button class="btn" data-close style="margin-top:8px">ยกเลิก</button>`);return;}
   if(t.id==='cancel'){closeEntry();return;}
   if(t.id==='save'){save();return;}
+  if(t.id==='saveStop'){saveStop();return;}
+  if(D.mode&&!saving){mode=D.mode;srvErr='';$('#form').scrollTop=0;drawForm();return;}
+  if(D.sk&&sdraft&&!saving){srvErr='';if(D.sk==='line'&&sdraft.line!==D.val)sdraft.cell='';sdraft[D.sk]=D.val;drawForm();return;}
   if(!draft||saving)return;
   srvErr='';
   if(D.k){if(D.k==='line'&&draft.line!==D.val){const L=LB(D.val);Object.assign(draft,{cell:'',model:'',item:'',ct:L?L.ct:''});}
@@ -595,9 +792,8 @@ $('#scr').addEventListener('click',e=>{
     else{draft[f]=Math.max(0,Math.round(((+draft[f]||0)+d)*100)/100);t.parentNode.querySelector('input').value=f==='hrs'?h2(draft[f]):draft[f];}
     live();}
 });
-$('#form').addEventListener('input',e=>{const t=e.target;if(!draft)return;srvErr='';
+$('#form').addEventListener('input',e=>{const t=e.target;if(t.dataset.sf&&sdraft){srvErr='';sdraft[t.dataset.sf]=t.value;liveStop();return;}if(!draft)return;srvErr='';
   if(t.dataset.f)draft[t.dataset.f]=t.value;else if(t.dataset.di!==undefined)draft.downs[+t.dataset.di].m=t.value;live();});
-document.addEventListener('keydown',e=>{if(user)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('b');else if(e.key==='Escape')key('c');else if(e.key==='Enter')login();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user){loadRecs();flush();}});
 window.addEventListener('online',()=>{if(user){loadRecs();flush();}});
 setInterval(()=>{if(user&&document.visibilityState==='visible'){loadRecs();flush();}},REFRESH_MS);
@@ -612,9 +808,9 @@ async function boot(){
   catch(e){if(!ready)setMsg(e.server?e.message:'โหลดข้อมูลไม่ได้ ตรวจอินเทอร์เน็ต',true,true);}
   const su=ls.get('oee_user',null);
   if(ready&&su&&!user){pend=su;login();}
-  pinShow();
+  lgState();
 }
-pinShow();boot();
+lgState();boot();
 }
 </script>
 </body>
