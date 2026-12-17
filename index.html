@@ -381,7 +381,7 @@ const SPER={All:'ทั้งวัน',Day:'เช้า',Night:'ดึก'};
 const SF=l=>l.filter(x=>(fl==='ALL'||x.line===fl)&&(fc==='ALL'||!x.cell||x.cell===fc));
 const stopAt=(date,line,cell,per)=>stops.find(x=>x.date===date&&x.line===line&&ovCell(x.cell,cell)&&ovPer(x.per,per));
 const ename=r=>r.empName||r.emp||'';
-let PART={},editId=null;
+let PART={},editId=null,oldApi=false;
 const canRec=()=>!!user&&['Line Leader','Supervisor'].includes(user.r);
 const isSup=()=>!!user&&user.r==='Supervisor';
 const ulines=()=>user?(user.lines&&user.lines.length?user.lines:(user.line?[user.line]:[])):[];
@@ -469,7 +469,7 @@ const lineChips=()=>`<div class="chips">${[['ALL','ทุกไลน์'],...LI
 const cellSeg=()=>{const L=LB(fl);if(fl!=='ALL'&&!(L&&L.hasCell))return'';if(fl==='ALL'&&!LINES.some(l=>l.hasCell))return'';return `<div class="segc">${[['ALL','ทุก Cell'],['A','Cell A'],['B','Cell B']].map(([k,n])=>`<button class="${fc===k?'on':''}" data-fc="${k}">${n}</button>`).join('')}</div>`;};
 const shiftSeg=()=>cellSeg()+`<div class="segc">${[['ALL','ทุกกะ'],['A','กะ A'],['B','กะ B']].map(([k,n])=>`<button class="${fs===k?'on':''}" data-fs="${k}">${n}</button>`).join('')}</div>`;
 const F=l=>l.filter(r=>(fl==='ALL'||r.line===fl)&&(fs==='ALL'||r.sh===fs)&&(fc==='ALL'||r.cell===fc));
-const pendHTML=()=>{const n=qGet().length;return n?`<button class="pend" data-flush="1"><span style="flex:1"><b>รอส่ง ${n} รายการ</b><br>บันทึกไว้ในเครื่องนี้ จะส่งอัตโนมัติเมื่อเชื่อมต่อได้</span><span>ส่งเลย</span></button>`:'';};
+const pendHTML=()=>{const n=qGet().length;return (oldApi?`<div class="pend" style="cursor:default"><span style="flex:1"><b>Code.gs ยังเป็นรุ่นเก่า</b><br>สิทธิ์ตามไลน์ การแก้ไข และไม่มีแผนผลิต จะยังใช้ไม่ได้ ให้ผู้ดูแลอัปเดตและ Deploy เวอร์ชันใหม่</span></div>`:'')+(n?`<button class="pend" data-flush="1"><span style="flex:1"><b>รอส่ง ${n} รายการ</b><br>บันทึกไว้ในเครื่องนี้ จะส่งอัตโนมัติเมื่อเชื่อมต่อได้</span><span>ส่งเลย</span></button>`:'');};
 const syncLine=()=>`<div class="sample">${netOk?'ข้อมูลจาก Google Sheets':'ออฟไลน์ แสดงข้อมูลล่าสุดที่โหลดไว้'}${lastSync?' · อัปเดต '+hm(lastSync):''} · <button data-sync="1" style="border:0;background:none;color:var(--brand-l);font-size:12px;padding:6px">${syncing?'กำลังโหลด…':'โหลดใหม่'}</button></div>`;
 
 /* ---------- screens ---------- */
@@ -800,14 +800,21 @@ setInterval(()=>{if(user&&document.visibilityState==='visible'){loadRecs();flush
 const tick=()=>{$('#clock').textContent=hm(new Date());};tick();setInterval(tick,30000);
 
 /* ---------- start ---------- */
+/* ตรวจสิทธิ์ล่าสุดจากชีตทุกครั้งที่เปิดแอป (กันกรณีจำผู้ใช้เก่าไว้ในเครื่อง) */
+async function refreshUser(id){
+  try{const e=await api('login',{empId:id});if(!user||user.id!==e.id)return;
+    Object.assign(user,{n:e.name,r:e.role,crew:e.crew||'',lines:e.lines||(e.line?[e.line]:[]),line:e.line||''});ls.set('oee_user',user);
+    if(fl!=='ALL'&&!LB(fl))fl='ALL';render(false);}
+  catch(err){if(err.server&&user&&user.id===id){logout();setMsg('รหัสนี้ใช้ไม่ได้แล้ว กรุณาเข้าระบบใหม่',true);}}
+}
 async function boot(){
   const cached=ls.get('oee_cfg',null);
   if(cached&&!ready){applyConfig(cached);ready=true;}
   if(!ready)setMsg('กำลังโหลดข้อมูลไลน์…');
-  try{applyConfig(await api('getConfig'));ready=true;if(!user&&!pend)setMsg('');if(user)render(false);}
+  try{const cfg=await api('getConfig');applyConfig(cfg);ready=true;oldApi=!(cfg.apiVersion>=3);if(!user&&!pend)setMsg('');if(user)render(false);}
   catch(e){if(!ready)setMsg(e.server?e.message:'โหลดข้อมูลไม่ได้ ตรวจอินเทอร์เน็ต',true,true);}
   const su=ls.get('oee_user',null);
-  if(ready&&su&&!user){pend=su;login();}
+  if(ready&&su&&!user){pend=su;login();refreshUser(su.id);}
   lgState();
 }
 lgState();boot();
