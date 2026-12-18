@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1F6F3A">
-<title>OEE Tracker · บันทึกการผลิต ABS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="application-name" content="OEE Tracker">
+<meta name="apple-mobile-web-app-title" content="OEE Tracker">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>OEE Tracker · บันทึกการผลิต</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -116,6 +124,8 @@ button:active{transform:scale(.96)}
 .trend .g{position:absolute;left:0;right:0;border-top:1.5px dashed var(--q)}
 .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;margin-bottom:10px}.th h3{white-space:nowrap}.th h3{margin:0}
 .lgd{font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lgd i{width:10px;height:10px;border-radius:3px;display:inline-block}.lgd i.ok{background:var(--q)}.lgd i.ng{background:var(--bad);margin-left:6px}
+.segc.hv{margin:0;padding:2px;border-radius:10px}.segc.hv button{min-height:32px;padding:0 12px;font-size:13px}
+.sec{align-items:center}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .h{text-align:center;font-size:12px;color:var(--mut);padding-bottom:2px}
 .cal .d{min-height:52px;border:0;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;color:var(--mut);font:inherit}
@@ -160,7 +170,7 @@ button:active{transform:scale(.96)}
 .login{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:linear-gradient(170deg,#23824a 0%,var(--deep) 55%,#071a10 100%);color:#fff;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .5s}
 .login.out{transform:translateY(-100%);opacity:.6;pointer-events:none}
 .lg-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px 10px;text-align:center}
-.logo{width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.14);display:grid;place-items:center;margin-bottom:14px}
+.logo{width:84px;height:84px;margin-bottom:14px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}.logo svg{display:block}
 .lg-top h1{margin:0;font-size:30px;line-height:1.1}
 .lg-top p{margin:6px 0 0;opacity:.75;font-size:14px}
 .lg-box{padding:0 28px calc(26px + env(safe-area-inset-bottom,0px))}
@@ -184,6 +194,7 @@ button:active{transform:scale(.96)}
 .keys .s{font-size:15px;background:none}
 .lg-go{display:block;width:100%;max-width:300px;margin:14px auto 0;min-height:52px;border:0;border-radius:16px;background:#fff;color:var(--deep);font-weight:700;font-size:17px}
 .lg-go:disabled{opacity:.35}
+.rem{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px auto 0;font-size:14px;opacity:.85;min-height:40px;cursor:pointer}.rem input{width:20px;height:20px;accent-color:#7CF0A5;margin:0}
 .lg-hint{text-align:center;font-size:12.5px;opacity:.65;margin:10px 0 0}
 /* entry modal + sheets */
 .modal{position:absolute;inset:0;z-index:15;background:var(--app);transform:translateY(100%);transition:transform .42s cubic-bezier(.2,.85,.2,1);display:flex;flex-direction:column}
@@ -243,6 +254,9 @@ label.in.err input{border-color:var(--bad)}
 .calc b{color:var(--ink);font-variant-numeric:tabular-nums}
 .toast{position:absolute;left:16px;right:16px;top:52px;z-index:40;background:var(--q);color:#fff;border-radius:16px;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:tin .4s cubic-bezier(.2,.85,.2,1)}
 .toast.warn{background:var(--warn)}
+.upd{position:absolute;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:12;display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 10px 24px rgba(0,0,0,.3);font-weight:600}
+.upd span{flex:1}.upd button{border:0;border-radius:12px;background:#7CF0A5;color:var(--deep);font-weight:700;min-height:44px;padding:0 16px}
+.inst{border:1.5px dashed var(--brand-l)}.xbtn{border:0;background:none;font-size:22px;line-height:1;color:var(--mut);min-width:44px;min-height:40px}
 .toast.err{background:var(--bad)}
 .toast.hide{transition:transform .3s,opacity .3s;transform:translateY(-20px);opacity:0}
 @keyframes tin{from{transform:translateY(-40px);opacity:0}}
@@ -264,7 +278,14 @@ label.in.err input{border-color:var(--bad)}
 
     <section class="login" id="login" aria-label="เข้าสู่ระบบ">
       <div class="lg-top">
-        <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="14" stroke-opacity=".35"/><path d="M20 6a14 14 0 0 1 13.3 18.3"/><path d="M13 25v-5M18 25v-9M23 25v-6M28 25v-3" stroke="#7CF0A5"/></svg></div>
+        <div class="logo"><svg width="84" height="84" role="img" aria-label="OEE Tracker" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a9a58"/><stop offset=".55" stop-color="#1F6F3A"/><stop offset="1" stop-color="#0e3320"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lgG)"/><g transform="translate(256 256) scale(1.0) translate(-256 -256)">
+  <path d="M149.9 342.1 A150 150 0 1 1 362.1 342.1" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="34" stroke-linecap="round"/>
+  <path d="M149.9 342.1 A150 150 0 1 1 405.9 240.7" fill="none" stroke="#7CF0A5" stroke-width="34" stroke-linecap="round"/>
+  <rect x="189" y="236" width="34" height="70" rx="9" fill="#ffffff"/>
+  <rect x="239" y="200" width="34" height="106" rx="9" fill="#ffffff"/>
+  <rect x="289" y="162" width="34" height="144" rx="9" fill="#7CF0A5"/>
+  <text x="256" y="424" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="76" letter-spacing="2" fill="#ffffff">OEE</text>
+</g></svg></div>
         <h1>OEE Tracker</h1>
         <p>บันทึกการผลิต ไลน์ ABS</p>
       </div>
@@ -273,6 +294,7 @@ label.in.err input{border-color:var(--bad)}
           <label class="lg-l" for="empIn">รหัสพนักงาน</label>
           <input id="empIn" class="emp-in" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="เช่น 12345AB">
           <div class="lg-msg" id="lgMsg" aria-live="polite"></div>
+          <label class="rem"><input type="checkbox" id="remIn"> จำการเข้าระบบในเครื่องนี้</label>
           <button class="lg-go" id="lgGo" type="submit" disabled>เข้าสู่ระบบ</button>
         </form>
         <p class="lg-hint">ตัวเลขและตัวอักษรอังกฤษ 4–12 ตัว ตามที่ลงทะเบียนในระบบ</p>
@@ -302,9 +324,11 @@ label.in.err input{border-color:var(--bad)}
 /* ---------- การเชื่อมต่อฐานข้อมูล ---------- */
 const API='https://script.google.com/macros/s/AKfycbzIHeavLyKFU-iK3194zwgd4UY7AeQHeCV0lfUBiFr8nhwHlWoEhj7A3vo_7KbEVEWL0Q/exec';
 const REFRESH_MS=60000;
+const APP_VERSION='1.0 (PWA)';
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ssn={get(k,d){try{const v=sessionStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{sessionStorage.removeItem(k)}catch(_){}}};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
 
 async function api(action,payload={},timeout=25000){
@@ -364,7 +388,7 @@ const typeOf=line=>LTYPE[line]||'Manual';
 const tOf=line=>TGTS[typeOf(line)]||TGTS.Manual||Object.values(TGTS)[0]||NOT;
 const tRec=r=>r&&r.tgt&&r.tgt.O?r.tgt:tOf(r&&r.line);
 const tCtx=lines=>{const ts=[...new Set(lines.map(typeOf))];return ts.length<=1?tOf(lines[0]):null;};
-const ctxLines=()=>fl!=='ALL'?[fl]:LINES.map(l=>l.id);
+const ctxLines=()=>fl!=='ALL'?[fl]:(tab==='home'&&typeof homeIds==='function'?homeIds():LINES.map(l=>l.id));
 const ctxT=()=>tCtx(ctxLines());
 const pt=x=>+((+x||0)*100).toFixed(2)+'%';
 const tLabel=t=>`A ${pt(t.A)} · P ${pt(t.P)} · Q ${pt(t.Q)} · OEE ${pt(t.O)}`;
@@ -385,8 +409,10 @@ let PART={},editId=null,oldApi=false;
 const canRec=()=>!!user&&['Line Leader','Supervisor'].includes(user.r);
 const isSup=()=>!!user&&user.r==='Supervisor';
 const ulines=()=>user?(user.lines&&user.lines.length?user.lines:(user.line?[user.line]:[])):[];
-const lineOk=line=>isSup()||!ulines().length||ulines().includes(line);
+const lineOk=line=>true;   // บันทึกได้ทุกไลน์
 const myLines=()=>LINES.filter(l=>lineOk(l.id));
+const homeIds=()=>LINES.map(l=>l.id);
+const inHome=line=>fl==='ALL'||line===fl;
 const defLine=()=>{const last=ls.get('oee_last_entry',{});return fl!=='ALL'&&lineOk(fl)?fl:(myLines().length===1?myLines()[0].id:(LB(last.line)&&lineOk(last.line)?last.line:''));};
 const canEdit=r=>isSup()||(canRec()&&!r.chk&&r.emp===user.id&&lineOk(r.line));
 const ordKey=r=>r.date+(r.per==='Night'?'2':'1');
@@ -410,7 +436,7 @@ function monthHTML(base){
   const a=agg(base.filter(r=>ymOf(r.date)===cur)),b=agg(base.filter(r=>ymOf(r.date)===prv));
   const box=(lab,x)=>`<div><small>${lab}</small><b style="color:${x?col(x.O):'inherit'}">${x?pc(x.O):'–'}</b><span class="mini">${x?`A ${pc(x.A)} · P ${pc(x.P)} · Q ${pc(x.Q)}`:'ไม่มีข้อมูล'}</span></div>`;
   const dl=a&&b?(a.O-b.O)*100:null;
-  return `<div class="card"><h3>OEE รายเดือน${fl==='ALL'?' · ทุกไลน์':' · '+esc(fl)}</h3><div class="cmp">${box('เดือนนี้ · '+thm(cur),a)}${box('เดือนก่อน · '+thm(prv),b)}</div>${dl!==null?`<div class="tgt"><span>เทียบเดือนก่อน${ctxT()?' · เป้า '+pc(ctxT().O):''}</span><b style="color:${dl>=0?'var(--q)':'var(--bad)'}">${dl>=0?'▲ +':'▼ '}${dl.toFixed(1)} จุด</b></div>`:''}</div>`;
+  return `<div class="card"><h3>OEE รายเดือน · ${fl!=='ALL'?esc(fl):'ทุกไลน์'}</h3><div class="cmp">${box('เดือนนี้ · '+thm(cur),a)}${box('เดือนก่อน · '+thm(prv),b)}</div>${dl!==null?`<div class="tgt"><span>เทียบเดือนก่อน${ctxT()?' · เป้า '+pc(ctxT().O):''}</span><b style="color:${dl>=0?'var(--q)':'var(--bad)'}">${dl>=0?'▲ +':'▼ '}${dl.toFixed(1)} จุด</b></div>`:''}</div>`;
 }
 function monthTable(){
   const cur=ymOf(today),prv=prevYm(cur);const L=F(recs);
@@ -452,7 +478,7 @@ async function loadRecs(){
       try{const d=await api('getData',{months:2,days:8});recs=d.records||[];stops=d.stops||[];}
       catch(e){if(e.server&&/ไม่รู้จักคำสั่ง/.test(e.message)){hasStopApi=false;recs=await api('getRecords',{months:2,days:8});stops=[];}else throw e;}
     }else recs=await api('getRecords',{months:2,days:8});
-    lastSync=new Date();netOk=true;}
+    lastSync=new Date();netOk=true;ls.set('oee_data',{recs,stops,at:lastSync.getTime()});}
   catch(e){netOk=false;}
   finally{syncing=false;}
   NOW=nowInfo();today=NOW.date;
@@ -469,21 +495,30 @@ const lineChips=()=>`<div class="chips">${[['ALL','ทุกไลน์'],...LI
 const cellSeg=()=>{const L=LB(fl);if(fl!=='ALL'&&!(L&&L.hasCell))return'';if(fl==='ALL'&&!LINES.some(l=>l.hasCell))return'';return `<div class="segc">${[['ALL','ทุก Cell'],['A','Cell A'],['B','Cell B']].map(([k,n])=>`<button class="${fc===k?'on':''}" data-fc="${k}">${n}</button>`).join('')}</div>`;};
 const shiftSeg=()=>cellSeg()+`<div class="segc">${[['ALL','ทุกกะ'],['A','กะ A'],['B','กะ B']].map(([k,n])=>`<button class="${fs===k?'on':''}" data-fs="${k}">${n}</button>`).join('')}</div>`;
 const F=l=>l.filter(r=>(fl==='ALL'||r.line===fl)&&(fs==='ALL'||r.sh===fs)&&(fc==='ALL'||r.cell===fc));
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferredPrompt=null,newSW=null;
+const installBody=()=>isStandalone()?'<div class="calc">ติดตั้งแล้ว ✓ เปิดจากไอคอน OEE Tracker บนหน้าจอโฮม</div>'
+  :deferredPrompt?'<button class="btn pri" data-install="1">ติดตั้งแอป OEE Tracker</button>'
+  :isIOS()?'<div class="calc">เปิดลิงก์นี้ใน <b>Safari</b> แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) แล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b></div>'
+  :'<div class="calc">เปิดเมนู ⋮ ของ Chrome แล้วเลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></div>';
+const installCard=()=>isStandalone()||ls.get('oee_inst_x',false)||innerWidth>860?'':`<div class="card inst"><div class="th"><h3>ติดตั้งเป็นแอป</h3><button class="xbtn" data-instx="1" aria-label="ปิด">×</button></div>${installBody()}</div>`;
 const pendHTML=()=>{const n=qGet().length;return (oldApi?`<div class="pend" style="cursor:default"><span style="flex:1"><b>Code.gs ยังเป็นรุ่นเก่า</b><br>สิทธิ์ตามไลน์ การแก้ไข และไม่มีแผนผลิต จะยังใช้ไม่ได้ ให้ผู้ดูแลอัปเดตและ Deploy เวอร์ชันใหม่</span></div>`:'')+(n?`<button class="pend" data-flush="1"><span style="flex:1"><b>รอส่ง ${n} รายการ</b><br>บันทึกไว้ในเครื่องนี้ จะส่งอัตโนมัติเมื่อเชื่อมต่อได้</span><span>ส่งเลย</span></button>`:'');};
 const syncLine=()=>`<div class="sample">${netOk?'ข้อมูลจาก Google Sheets':'ออฟไลน์ แสดงข้อมูลล่าสุดที่โหลดไว้'}${lastSync?' · อัปเดต '+hm(lastSync):''} · <button data-sync="1" style="border:0;background:none;color:var(--brand-l);font-size:12px;padding:6px">${syncing?'กำลังโหลด…':'โหลดใหม่'}</button></div>`;
 
 /* ---------- screens ---------- */
 function home(){
-  const T=recs.filter(r=>r.date===today);const L=T.filter(r=>fl==='ALL'||r.line===fl);const a=agg(L);
+  const T=recs.filter(r=>r.date===today);const L=T.filter(r=>inHome(r.line));const a=agg(L);
+  const scopeName=fl!=='ALL'?esc(fl):'ทุกไลน์';
   let h=`<div class="band"><div class="hi"><div><small>สวัสดี</small><h1>คุณ${esc(user.n.split(' ')[0])}</h1></div><button class="av" data-tab="me" aria-label="โปรไฟล์">${esc(user.n[0]||'?')}</button></div><div class="now"><span class="dot${netOk?'':' off'}"></span>${user.crew?'กะ '+esc(user.crew)+' · ':''}${PER[NOW.per].n} · ${NOW.ph} · ${NOW.range}</div></div><div class="pad">`;
-  h+=`<div class="card hc"><div class="cap"><b>OEE วันนี้ · ${fl==='ALL'?'ทุกไลน์':esc(fl)}</b><span>${thd(today)}</span></div>`;
-  h+=a?`<div class="hero">${ring(a.O)}<div>${bars(a)}</div></div>${tgtHTML(a)}`:`<div class="empty">${lastSync||!netOk?'ยังไม่มีบันทึกวันนี้':'กำลังโหลดข้อมูล…'}<br><br><button class="btn pri" data-open="1">+ บันทึกการผลิต</button></div>`;
-  h+=`</div>${pendHTML()}<div class="sec"><h3>ไลน์การผลิต</h3><small>แตะเพื่อดูทีละไลน์</small></div><div class="strip">`;
-  h+=LINES.map(l=>{const x=agg(T.filter(r=>r.line===l.id));return `<button class="lc${fl===l.id?' on':''}" data-fl="${esc(fl===l.id?'ALL':l.id)}"><div class="lt">${esc(l.id)}<i class="st" style="background:${x?col(x.O,tOf(l.id)):'var(--line)'}"></i></div><div class="lv">${x?pc(x.O):'–'}</div><div class="tr"><i data-w="${x?x.O*100:0}" style="background:${x?col(x.O,tOf(l.id)):'none'}"></i></div><small>${x?x.n+' รายการ · '+x.tot.toLocaleString()+' ชิ้น':stops.some(z=>z.date===today&&z.line===l.id)?'ไม่มีแผนผลิต':'ยังไม่บันทึก'}</small></button>`;}).join('')+`</div>`;
-  h+=monthHTML(recs.filter(r=>fl==='ALL'||r.line===fl));
+  h+=`<div class="card hc"><div class="cap"><b>OEE วันนี้ · ${scopeName}</b><span>${thd(today)}</span></div>`;
+  h+=a?`<div class="hero">${ring(a.O)}<div>${bars(a)}</div></div>${tgtHTML(a)}`:`<div class="empty">${lastSync||!netOk?'ยังไม่มีบันทึกวันนี้':'กำลังโหลดข้อมูล…'}</div>`;
+  h+=`</div>${pendHTML()}${installCard()}<div class="sec"><h3>ไลน์การผลิต</h3><small>แตะเพื่อดูทีละไลน์</small></div><div class="strip">`;
+  h+=LINES.filter(l=>homeIds().includes(l.id)).map(l=>{const x=agg(T.filter(r=>r.line===l.id));return `<button class="lc${fl===l.id?' on':''}" data-fl="${esc(fl===l.id?'ALL':l.id)}"><div class="lt">${esc(l.id)}<i class="st" style="background:${x?col(x.O,tOf(l.id)):'var(--line)'}"></i></div><div class="lv">${x?pc(x.O):'–'}</div><div class="tr"><i data-w="${x?x.O*100:0}" style="background:${x?col(x.O,tOf(l.id)):'none'}"></i></div><small>${x?x.n+' รายการ · '+x.tot.toLocaleString()+' ชิ้น':stops.some(z=>z.date===today&&z.line===l.id)?'ไม่มีแผนผลิต':'ยังไม่บันทึก'}</small></button>`;}).join('')+`</div>`;
+  h+=monthHTML(recs.filter(r=>inHome(r.line)));
   if(a){h+=`<div class="kpis"><div class="kpi"><small>ผลิตได้</small><b>${a.tot.toLocaleString()}</b></div><div class="kpi"><small>ของเสีย</small><b style="color:var(--bad)">${a.ng.toLocaleString()}</b></div><div class="kpi"><small>เครื่องหยุด</small><b>${a.down} น.</b></div></div>`;
     h+=(fl!=='ALL'?cellHTML(L):'')+`<div class="card"><h3>สาเหตุเครื่องหยุดวันนี้</h3>${lossHTML(lossOf(L).slice(0,4))}</div><div class="card"><h3>บันทึกวันนี้</h3>${L.map(rowHTML).join('')}</div>`;}
-  const TS=stops.filter(x=>x.date===today&&(fl==='ALL'||x.line===fl));
+  const TS=stops.filter(x=>x.date===today&&inHome(x.line));
   if(TS.length)h+=`<div class="card"><h3>ไม่มีแผนผลิตวันนี้</h3>${TS.map(stopRow).join('')}</div>`;
   return h+syncLine()+`</div>`;
 }
@@ -533,8 +568,9 @@ function stopDetail(x){if(!x)return;
 function me(){
   const mine=recs.filter(r=>r.emp===user.id);const a=agg(mine);
   return `<div class="ttl"><h1>โปรไฟล์</h1></div><div class="pad"><div class="card prof"><div class="big">${esc(user.n[0]||'?')}</div><h2>${esc(user.n)}</h2><small>${esc(user.r)}</small></div>
-  <div class="card" style="padding:4px 16px"><div class="kv"><span>รหัสพนักงาน</span><b>${esc(user.id)}</b></div><div class="kv"><span>ไลน์ที่ดูแล</span><b>${isSup()||!ulines().length?'ทุกไลน์':esc(ulines().join(', '))}</b></div><div class="kv"><span>กะของฉัน</span><b>${user.crew?'กะ '+esc(user.crew):'–'}</b></div><div class="kv"><span>ช่วงเวลาตอนนี้</span><b>${PER[NOW.per].n} · ${NOW.range}</b></div><div class="kv"><span>กะที่ทำ (7 วัน)</span><b>A ${mine.filter(r=>r.sh==='A').length} · B ${mine.filter(r=>r.sh==='B').length} ครั้ง</b></div><div class="kv"><span>บันทึกของฉัน (7 วัน)</span><b>${mine.length} รายการ</b></div><div class="kv"><span>OEE เฉลี่ยที่บันทึก</span><b>${a?pc(a.O):'–'}</b></div><div class="kv"><span>รอส่ง</span><b>${qGet().length} รายการ</b></div></div>
+  <div class="card" style="padding:4px 16px"><div class="kv"><span>รหัสพนักงาน</span><b>${esc(user.id)}</b></div><div class="kv"><span>กะของฉัน</span><b>${user.crew?'กะ '+esc(user.crew):'–'}</b></div><div class="kv"><span>ช่วงเวลาตอนนี้</span><b>${PER[NOW.per].n} · ${NOW.range}</b></div><div class="kv"><span>กะที่ทำ (7 วัน)</span><b>A ${mine.filter(r=>r.sh==='A').length} · B ${mine.filter(r=>r.sh==='B').length} ครั้ง</b></div><div class="kv"><span>บันทึกของฉัน (7 วัน)</span><b>${mine.length} รายการ</b></div><div class="kv"><span>OEE เฉลี่ยที่บันทึก</span><b>${a?pc(a.O):'–'}</b></div><div class="kv"><span>รอส่ง</span><b>${qGet().length} รายการ</b></div></div>
   ${mine.length?`<div class="card" style="padding:4px 14px">${mine.slice(-3).reverse().map(rowHTML).join('')}</div>`:''}
+  <div class="card"><h3>แอป OEE Tracker</h3>${installBody()}<div class="calc" style="margin-top:6px">เวอร์ชัน ${APP_VERSION}</div></div>
   <button class="btn red" data-logout="1">ออกจากระบบ</button></div>`;
 }
 function animateIn(root){
@@ -582,9 +618,9 @@ async function tryLogin(){
 }
 empIn.addEventListener('input',()=>{const v=normId(empIn.value);if(v!==empIn.value)empIn.value=v;setMsg('');lgState();});
 $('#lgForm').addEventListener('submit',e=>{e.preventDefault();tryLogin();});
-function login(){if(!pend)return;user=pend;tab='home';{const ul=ulines().filter(x=>LB(x));fl=ul.length===1?ul[0]:'ALL';}fs='ALL';fc='ALL';ls.set('oee_user',user);empIn.blur();
+function login(){if(!pend)return;user=pend;tab='home';fl='ALL';fs='ALL';fc='ALL';if(($('#remIn')||{}).checked||ls.get('oee_user2',null))ls.set('oee_user2',user);else ls.del('oee_user2');ssn.set('oee_user2',user);empIn.blur();
   render(true);$('#login').classList.add('out');setTimeout(()=>toast('ยินดีต้อนรับ คุณ'+user.n.split(' ')[0]),350);loadRecs();flush();}
-function logout(){user=null;pend=null;ls.del('oee_user');empIn.value='';setMsg('');lgState();$('#login').classList.remove('out');}
+function logout(){user=null;pend=null;ls.del('oee_user2');ssn.del('oee_user2');const ri=$('#remIn');if(ri)ri.checked=false;empIn.value='';setMsg('');lgState();$('#login').classList.remove('out');}
 
 /* ---------- entry ---------- */
 function autoPick(d){const L=LB(d.line);if(!L||!L.models)return;const ms=Object.keys(L.models);if(!ms.includes(d.model)){d.model=ms.length===1?ms[0]:'';d.item='';}
@@ -756,6 +792,9 @@ async function doCheck(id,btn){
 /* ---------- events ---------- */
 $('#scr').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const D=t.dataset;
+  if(D.install&&deferredPrompt){const p=deferredPrompt;deferredPrompt=null;p.prompt();p.userChoice.finally(()=>render(false));return;}
+  if(D.instx){ls.set('oee_inst_x',true);render(false);return;}
+  if(t.id==='updBtn'&&newSW){newSW.postMessage('skipWaiting');t.textContent='กำลังอัปเดต…';return;}
   if(D.retry){if(ready)tryLogin();else boot();return;}
   if(t.id==='lgGo')return;
   if(D.tab){go(D.tab);return;}
@@ -803,21 +842,44 @@ const tick=()=>{$('#clock').textContent=hm(new Date());};tick();setInterval(tick
 /* ตรวจสิทธิ์ล่าสุดจากชีตทุกครั้งที่เปิดแอป (กันกรณีจำผู้ใช้เก่าไว้ในเครื่อง) */
 async function refreshUser(id){
   try{const e=await api('login',{empId:id});if(!user||user.id!==e.id)return;
-    Object.assign(user,{n:e.name,r:e.role,crew:e.crew||'',lines:e.lines||(e.line?[e.line]:[]),line:e.line||''});ls.set('oee_user',user);
+    Object.assign(user,{n:e.name,r:e.role,crew:e.crew||'',lines:e.lines||(e.line?[e.line]:[]),line:e.line||''});if(ls.get('oee_user2',null))ls.set('oee_user2',user);ssn.set('oee_user2',user);
     if(fl!=='ALL'&&!LB(fl))fl='ALL';render(false);}
   catch(err){if(err.server&&user&&user.id===id){logout();setMsg('รหัสนี้ใช้ไม่ได้แล้ว กรุณาเข้าระบบใหม่',true);}}
 }
 async function boot(){
+  {const cd=ls.get('oee_data',null);if(cd&&Array.isArray(cd.recs)&&!recs.length){recs=cd.recs;stops=cd.stops||[];lastSync=cd.at?new Date(cd.at):null;}}
+  ls.del('oee_user');   // รุ่นเก่าจำผู้ใช้อัตโนมัติ: ให้เข้าระบบใหม่ 1 ครั้งแล้วเลือกเองว่าจะให้จำหรือไม่
   const cached=ls.get('oee_cfg',null);
   if(cached&&!ready){applyConfig(cached);ready=true;}
-  if(!ready)setMsg('กำลังโหลดข้อมูลไลน์…');
+  const su=ssn.get('oee_user2',null)||ls.get('oee_user2',null);
+  if(su&&ready&&!user){pend=su;login();refreshUser(su.id);}          // เข้าทันที ไม่โชว์หน้าล็อกอินค้าง
+  else if(su){$('#lgForm').style.visibility='hidden';setMsg('กำลังเข้าสู่ระบบ…');}
+  if(!ready&&!su)setMsg('กำลังโหลดข้อมูลไลน์…');
   try{const cfg=await api('getConfig');applyConfig(cfg);ready=true;oldApi=!(cfg.apiVersion>=3);if(!user&&!pend)setMsg('');if(user)render(false);}
   catch(e){if(!ready)setMsg(e.server?e.message:'โหลดข้อมูลไม่ได้ ตรวจอินเทอร์เน็ต',true,true);}
-  const su=ls.get('oee_user',null);
+  $('#lgForm').style.visibility='';
   if(ready&&su&&!user){pend=su;login();refreshUser(su.id);}
   lgState();
 }
 lgState();boot();
+
+/* ---------- PWA: service worker, อัปเดตเวอร์ชัน, ติดตั้ง ---------- */
+function showUpdate(){if($('#upd'))return;const d=document.createElement('div');d.id='upd';d.className='upd';
+  d.innerHTML='<span>มีเวอร์ชันใหม่ของแอป</span><button id="updBtn">อัปเดต</button>';$('#scr').appendChild(d);}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(user)render(false);});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;if(user)render(false);toast('ติดตั้งแอป OEE Tracker แล้ว');});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  try{
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      const track=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){newSW=w;showUpdate();}});
+      if(reg.waiting&&navigator.serviceWorker.controller){newSW=reg.waiting;showUpdate();}
+      reg.addEventListener('updatefound',()=>track(reg.installing));
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
+      setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
+    }).catch(()=>{});
+    let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});
+  }catch(_){}
+}
 }
 </script>
 </body>
