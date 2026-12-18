@@ -4,7 +4,7 @@
  * - ไอคอนและฟอนต์: ใช้ตัวที่เก็บไว้ก่อน แล้วอัปเดตเบื้องหลัง
  * - คำขอไป Google Apps Script (ข้อมูล) ไม่เก็บ ส่งตรงเสมอ
  * เปลี่ยน VERSION ทุกครั้งที่อัปโหลดไฟล์ชุดใหม่ */
-const VERSION = 'oee-abs-v10';
+const VERSION = 'oee-abs-v11';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 

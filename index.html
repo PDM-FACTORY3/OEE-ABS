@@ -123,6 +123,9 @@ button:active{transform:scale(.96)}
 .sample{font-size:12px;color:var(--mut);text-align:center;margin:4px 0 10px}
 .pend{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:14px}
 .pend b{color:var(--warn)}
+.pend.bad{background:color-mix(in srgb,var(--bad,#c0392b) 12%,var(--card))}.pend.bad b{color:var(--bad,#c0392b)}
+.pend .pb{display:flex;flex-direction:column;gap:6px}.pend .pb button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;background:var(--card);color:var(--ink);min-width:64px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--warn) 30%,transparent);border-top-color:var(--warn);animation:sp .8s linear infinite;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
 .tabs{position:absolute;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 8px calc(14px + env(safe-area-inset-bottom,0px))}
 .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mut);min-height:52px;justify-content:center}
 .tabs svg{width:24px;height:24px}
@@ -372,18 +375,21 @@ label.in.err input{border-color:var(--bad)}
 /* ---------- การเชื่อมต่อฐานข้อมูล ---------- */
 const API='https://script.google.com/macros/s/AKfycbzIHeavLyKFU-iK3194zwgd4UY7AeQHeCV0lfUBiFr8nhwHlWoEhj7A3vo_7KbEVEWL0Q/exec';
 const REFRESH_MS=60000;
-const APP_VERSION='1.8 (PWA)';
+const APP_VERSION='1.9 (PWA)';
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ssn={get(k,d){try{const v=sessionStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{sessionStorage.removeItem(k)}catch(_){}}};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
 
+let lastApiAt=0,lastSrvMs=0;
+/** ปลุกเซิร์ฟเวอร์ไว้ก่อน (ตอนเปิดฟอร์มบันทึก) ให้ตอนกดบันทึกไม่ต้องรอเริ่มระบบ */
+function warm(){if(Date.now()-lastApiAt>45e3&&navigator.onLine!==false)api('ping',{},15000).catch(()=>{});}
 async function api(action,payload={},timeout=25000){
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),timeout);
   try{
     const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload}),signal:ctl.signal,redirect:'follow'});
-    const j=await res.json();
+    const j=await res.json();lastApiAt=Date.now();lastSrvMs=+j.ms||0;
     if(!j.ok){const e=new Error(j.error||'เกิดข้อผิดพลาด');e.server=true;throw e;}
     return j.data;
   }finally{clearTimeout(tm);}
@@ -453,7 +459,7 @@ const SPER={All:'ทั้งวัน',Day:'เช้า',Night:'ดึก'};
 const SF=l=>l.filter(x=>(fl==='ALL'||x.line===fl)&&(fc==='ALL'||!x.cell||x.cell===fc));
 const stopAt=(date,line,cell,per)=>stops.find(x=>x.date===date&&x.line===line&&ovCell(x.cell,cell)&&ovPer(x.per,per));
 const ename=r=>r.empName||r.emp||'';
-let PART={},editId=null,oldApi=false;
+let PART={},editId=null,oldApi=false,fixCid=null;
 const canRec=()=>!!user&&['Line Leader','Supervisor'].includes(user.r);
 const isSup=()=>!!user&&user.r==='Supervisor';
 const ulines=()=>user?(user.lines&&user.lines.length?user.lines:(user.line?[user.line]:[])):[];
@@ -462,7 +468,7 @@ const myLines=()=>LINES.filter(l=>lineOk(l.id));
 const homeIds=()=>LINES.map(l=>l.id);
 const inHome=line=>fl==='ALL'||line===fl;
 const defLine=()=>{const last=ls.get('oee_last_entry',{});return fl!=='ALL'&&lineOk(fl)?fl:(myLines().length===1?myLines()[0].id:(LB(last.line)&&lineOk(last.line)?last.line:''));};
-const canEdit=r=>isSup()||(canRec()&&!r.chk&&r.emp===user.id&&lineOk(r.line));
+const canEdit=r=>!r.pend&&(isSup()||(canRec()&&!r.chk&&r.emp===user.id&&lineOk(r.line)));
 const ordKey=r=>r.date+(r.per==='Night'?'2':'1');
 const dtm=iso=>{if(!iso)return'';const d=new Date(iso);return isNaN(d)?'':d.getDate()+' '+MTH[d.getMonth()]+' '+hm(d);};
 const LB=id=>LINES.find(l=>l.id===id);
@@ -499,23 +505,44 @@ let user=null,tab='home',fl='ALL',fs='ALL',fc='ALL',draft=null;
 /* ---------- คิวรายการที่ยังส่งไม่ได้ ---------- */
 const qGet=()=>ls.get('oee_queue',[]);
 const qSet=q=>ls.set('oee_queue',q);
-let flushing=false;
+let flushing=false,flushAgain=false;
+const newCid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+const recKey=r=>[r.date,r.line,r.cell||'',r.per||'',r.model||'',r.item||''].join('|');
+/** รายการที่บันทึกแล้วแต่ยังส่งไม่ถึงระบบ แสดงในแอปทันที (ไม่รวมที่ถูกปฏิเสธ) */
+function qRecs(){const srv=new Set(recs.filter(r=>!r.pend).map(recKey));
+  return qGet().filter(it=>it.kind!=='stop'&&!it.err&&it.record&&!srv.has(recKey(it.record))).map(it=>{const x=it.record,hrs=+x.hrs||0;
+    return {...x,id:'รอส่ง-'+String(it.cid||it.at).slice(-4),cid:it.cid,pend:true,month:String(x.date).slice(0,7),hrs,ot:hrs>8,ct:+x.ct||0,total:+x.total||0,ng:+x.ng||0,
+      emp:it.empId,empName:it.empName||(user&&user.n)||'',chk:'',downs:x.downs||[],lineType:typeOf(x.line),ts:new Date(it.at).toISOString()};});}
+function mergePend(){recs=recs.filter(r=>!r.pend).concat(qRecs());}
+/** ส่งรายการในคิวทีละรายการตามลำดับ · ส่งซ้ำได้อย่างปลอดภัย (ระบบจำรหัส cid) */
 async function flush(manual){
-  if(flushing)return;const q=qGet();if(!q.length)return;flushing=true;
-  const rest=[];let sent=0,netFail=false;
-  for(const it of q){
-    if(netFail){rest.push(it);continue;}
-    try{if(it.kind==='stop')await api('saveStop',{empId:it.empId,stop:it.stop});else await api('saveRecord',{empId:it.empId,record:it.record});sent++;}
-    catch(e){
-      if(!e.server){netFail=true;rest.push(it);}
-      else if(/บันทึกแล้ว/.test(e.message)){sent++;}
-      else toast('รายการค้างส่งถูกปฏิเสธ: '+e.message,'err',5000);
+  if(flushing){flushAgain=true;return;}
+  flushing=true;let sent=0,netFail=false,stopSent=false;const bad=[];
+  try{
+    for(;;){
+      const it=qGet().find(x=>!x.err);if(!it)break;
+      const drop=()=>qSet(qGet().filter(x=>!(x.cid?x.cid===it.cid:x.at===it.at)));
+      try{
+        if(it.kind==='stop'){await api('saveStop',{empId:it.empId,stop:it.stop});stopSent=true;drop();}
+        else{const t0=Date.now();const sv=await api('saveRecord',{empId:it.empId,record:{...it.record,cid:it.cid||''}});
+          ls.set('oee_lastsave',{rt:Date.now()-t0,ms:lastSrvMs,at:Date.now()});
+          drop();recs=recs.filter(r=>!(r.pend&&r.cid===it.cid)&&r.id!==sv.id);recs.push(sv);}
+        sent++;
+      }catch(e){
+        if(!e.server){netFail=true;netOk=false;break;}
+        if(!it.cid&&/บันทึกแล้ว/.test(e.message)){drop();sent++;continue;}   // รายการรุ่นเก่า (ไม่มี cid) ที่ส่งถึงแล้ว
+        const q=qGet();const k=q.find(x=>x.cid?x.cid===it.cid:x.at===it.at);if(k){k.err=e.message;qSet(q);}bad.push(e.message);
+      }
     }
-  }
-  qSet(rest);flushing=false;
-  if(sent){toast('ส่งรายการที่ค้างแล้ว '+sent+' รายการ');await loadRecs();}
+  }finally{flushing=false;}
+  if(sent&&!netFail)netOk=true;
+  mergePend();if(sent)ls.set('oee_data',{recs:recs.filter(r=>!r.pend),stops,at:(lastSync||new Date()).getTime()});
+  if(bad.length)toast('ส่งไม่สำเร็จ: '+bad[0],'err',5000);
   else if(manual&&netFail)toast('ยังเชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง','warn');
+  else if(manual&&sent)toast('ส่งแล้ว '+sent+' รายการ');
+  if(stopSent)await loadRecs();
   if(user)render(false);
+  if(flushAgain&&!netFail){flushAgain=false;flush();}else flushAgain=false;
 }
 
 /* ---------- โหลดข้อมูล ---------- */
@@ -526,8 +553,8 @@ async function loadRecs(){
       try{const d=await api('getData',{months:2,days:8});recs=d.records||[];stops=d.stops||[];}
       catch(e){if(e.server&&/ไม่รู้จักคำสั่ง/.test(e.message)){hasStopApi=false;recs=await api('getRecords',{months:2,days:8});stops=[];}else throw e;}
     }else recs=await api('getRecords',{months:2,days:8});
-    lastSync=new Date();netOk=true;ls.set('oee_data',{recs,stops,at:lastSync.getTime()});}
-  catch(e){netOk=false;}
+    lastSync=new Date();netOk=true;ls.set('oee_data',{recs,stops,at:lastSync.getTime()});mergePend();}
+  catch(e){netOk=false;mergePend();}
   finally{syncing=false;}
   NOW=nowInfo();today=NOW.date;
   if(user)render(false);
@@ -537,7 +564,7 @@ async function loadRecs(){
 const ring=(o,t)=>{const C=2*Math.PI*58;return `<div class="ring"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="70" cy="70" r="58" fill="none" stroke="${col(o,t)}" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 ${C}" data-dash="${C*o} ${C}"/></svg><div class="v"><b data-count="${(o*100).toFixed(1)}">0.0</b><span>% OEE</span></div></div>`;};
 const bars=a=>[['A','Availability',a.A,'var(--a)'],['P','Performance',a.P,'var(--p)'],['Q','Quality',a.Q,'var(--q)']].map(([k,n,v,c])=>`<div class="bar"><div class="l"><span>${k} · ${n}</span><b>${pc(v)}</b></div><div class="tr"><i data-w="${v*100}" style="background:${c}"></i></div></div>`).join('');
 const lossHTML=L=>{const mx=L.length?L[0][1]:1;return L.length?L.map(([k,v])=>`<div class="loss"><span>${esc(k)}</span><div class="tr"><i data-w="${v/mx*100}"></i></div><b>${v} นาที</b></div>`).join(''):'<div class="empty">ไม่มี Downtime</div>';};
-const rowHTML=r=>{const c=calc(r);const p=String(r.line).split('-');return `<button class="row" data-id="${esc(r.id)}"><span class="lb">${esc(p[0])}<br>${esc(p[1]||'')}</span><span class="m"><div>${esc(lnm(r))} · ${shTxt(r)}${r.ot?'<span class="tag">OT</span>':''}</div><small>${r.model?esc(mdl(r))+' · ':''}${esc(ename(r))} · ${r.total.toLocaleString()} ชิ้น · NG ${r.ng}</small></span><span class="pill" style="background:${col(c.O,tRec(r))}">${pc(c.O)}</span></button>`;};
+const rowHTML=r=>{const c=calc(r);const p=String(r.line).split('-');return `<button class="row" data-id="${esc(r.id)}"><span class="lb">${esc(p[0])}<br>${esc(p[1]||'')}</span><span class="m"><div>${esc(lnm(r))} · ${shTxt(r)}${r.ot?'<span class="tag">OT</span>':''}</div><small>${r.model?esc(mdl(r))+' · ':''}${esc(ename(r))} · ${r.total.toLocaleString()} ชิ้น · NG ${r.ng}</small></span><span class="pill" style="background:${col(c.O,tRec(r))}">${r.pend?'⏳ ':''}${pc(c.O)}</span></button>`;};
 const stopRow=x=>{const p=String(x.line).split('-');return `<button class="row" data-sid="${esc(x.id)}"><span class="lb sp">${esc(p[0])}<br>${esc(p[1]||'')}</span><span class="m"><div>${esc(x.line)}${x.cell?' · Cell '+esc(x.cell):''} · ${SPER[x.per]||esc(x.per)}</div><small>ไม่มีแผนผลิต · ${esc(x.reason)}${x.note?' · '+esc(x.note):''}</small></span><span class="pill" style="background:var(--mut)">หยุด</span></button>`;};
 const lineChips=()=>`<div class="chips">${[['ALL','ทุกไลน์'],...LINES.map(l=>[l.id,l.id])].map(([k,n])=>`<button class="chip${fl===k?' on':''}" data-fl="${esc(k)}">${esc(n)}</button>`).join('')}</div>`;
 const cellSeg=()=>{const L=LB(fl);if(fl!=='ALL'&&!(L&&L.hasCell))return'';if(fl==='ALL'&&!LINES.some(l=>l.hasCell))return'';return `<div class="segc">${[['ALL','ทุก Cell'],['A','Cell A'],['B','Cell B']].map(([k,n])=>`<button class="${fc===k?'on':''}" data-fc="${k}">${n}</button>`).join('')}</div>`;};
@@ -581,7 +608,7 @@ function installGuide(){
   <div class="calc" style="margin-top:10px">ติดตั้งสำเร็จ: ไอคอนไม่มีโลโก้เบราว์เซอร์เล็กที่มุม และเปิดแล้วเต็มจอ ไม่มีแถบที่อยู่เว็บ</div>
   <button class="btn" data-close="1" style="margin-top:10px">ปิด</button></div>`);
 }
-const pendHTML=()=>{const n=qGet().length;return (oldApi?`<div class="pend" style="cursor:default"><span style="flex:1"><b>Code.gs ยังเป็นรุ่นเก่า</b><br>สิทธิ์ตามไลน์ การแก้ไข และไม่มีแผนผลิต จะยังใช้ไม่ได้ ให้ผู้ดูแลอัปเดตและ Deploy เวอร์ชันใหม่</span></div>`:'')+(n?`<button class="pend" data-flush="1"><span style="flex:1"><b>รอส่ง ${n} รายการ</b><br>บันทึกไว้ในเครื่องนี้ จะส่งอัตโนมัติเมื่อเชื่อมต่อได้</span><span>ส่งเลย</span></button>`:'');};
+const pendHTML=()=>{const q=qGet(),wait=q.filter(x=>!x.err),bad=q.filter(x=>x.err);return (oldApi?`<div class="pend" style="cursor:default"><span style="flex:1"><b>Code.gs ยังเป็นรุ่นเก่า</b><br>สิทธิ์ตามไลน์ การแก้ไข และไม่มีแผนผลิต จะยังใช้ไม่ได้ ให้ผู้ดูแลอัปเดตและ Deploy เวอร์ชันใหม่</span></div>`:'')+(wait.length?(netOk&&navigator.onLine!==false?`<div class="pend" style="cursor:default"><span class="spin"></span><span style="flex:1"><b>กำลังส่ง ${wait.length} รายการ…</b><br>แสดงในแอปแล้ว ระบบกำลังบันทึกลงฐานข้อมูล</span></div>`:`<button class="pend" data-flush="1"><span style="flex:1"><b>รอส่ง ${wait.length} รายการ</b><br>บันทึกไว้ในเครื่องนี้ จะส่งอัตโนมัติเมื่อเชื่อมต่อได้</span><span>ส่งเลย</span></button>`):'')+bad.map(it=>{const r=it.record||{};return `<div class="pend bad"><span style="flex:1"><b>ส่งไม่สำเร็จ · ${esc(r.line||'')}${r.cell?' Cell '+esc(r.cell):''} ${esc(r.model||'')}-${esc(r.item||'')} ${r.date?thd(r.date):''}</b><br>${esc(it.err)}</span><span class="pb"><button data-qfix="${esc(it.cid)}">แก้ไข</button><button data-qdel="${esc(it.cid)}">ลบ</button></span></div>`;}).join('');};
 const syncLine=()=>`<div class="sample">${netOk?'ข้อมูลจาก Google Sheets':'ออฟไลน์ แสดงข้อมูลล่าสุดที่โหลดไว้'}${lastSync?' · อัปเดต '+hm(lastSync):''} · <button data-sync="1" style="border:0;background:none;color:var(--brand-l);font-size:12px;padding:6px">${syncing?'กำลังโหลด…':'โหลดใหม่'}</button></div>`;
 
 /* ---------- screens ---------- */
@@ -648,7 +675,7 @@ function me(){
   return `<div class="ttl"><h1>โปรไฟล์</h1></div><div class="pad"><div class="card prof"><div class="big">${esc(user.n[0]||'?')}</div><h2>${esc(user.n)}</h2><small>${esc(user.r)}</small></div>
   <div class="card" style="padding:4px 16px"><div class="kv"><span>รหัสพนักงาน</span><b>${esc(user.id)}</b></div><div class="kv"><span>กะของฉัน</span><b>${user.crew?'กะ '+esc(user.crew):'–'}</b></div><div class="kv"><span>ช่วงเวลาตอนนี้</span><b>${PER[NOW.per].n} · ${NOW.range}</b></div><div class="kv"><span>กะที่ทำ (7 วัน)</span><b>A ${mine.filter(r=>r.sh==='A').length} · B ${mine.filter(r=>r.sh==='B').length} ครั้ง</b></div><div class="kv"><span>บันทึกของฉัน (7 วัน)</span><b>${mine.length} รายการ</b></div><div class="kv"><span>OEE เฉลี่ยที่บันทึก</span><b>${a?pc(a.O):'–'}</b></div><div class="kv"><span>รอส่ง</span><b>${qGet().length} รายการ</b></div></div>
   ${mine.length?`<div class="card" style="padding:4px 14px">${mine.slice(-3).reverse().map(rowHTML).join('')}</div>`:''}
-  <div class="card"><h3>แอป OEE Tracker</h3>${installBody()}<div class="calc" style="margin-top:6px">เวอร์ชัน ${APP_VERSION}</div></div>
+  <div class="card"><h3>แอป OEE Tracker</h3>${installBody()}<div class="calc" style="margin-top:6px">เวอร์ชัน ${APP_VERSION}${(()=>{const x=ls.get('oee_lastsave',null);return x&&x.rt?` · ส่งรายการล่าสุดใช้ ${(x.rt/1000).toFixed(1)} วิ${x.ms?` (ระบบ ${(x.ms/1000).toFixed(1)} วิ)`:''}`:'';})()}</div></div>
   <button class="btn red" data-logout="1">ออกจากระบบ</button></div>`;
 }
 function animateIn(root){
@@ -796,11 +823,16 @@ async function saveStop(){const {ok,errs}=stopCheck();if(errs.length||ok.include
   catch(e){saving=false;
     if(e.server){srvErr=/ไม่รู้จักคำสั่ง/.test(e.message)?'ระบบยังไม่รองรับ ต้องอัปเดต Code.gs ก่อน':e.message;liveStop();}
     else{const q=qGet();q.push({kind:'stop',empId:user.id,stop,at:Date.now()});qSet(q);closeEntry();netOk=false;render(true);toast('ยังส่งไม่ได้ บันทึกไว้ในเครื่องแล้ว จะส่งให้อัตโนมัติ','warn',4000);}}}
-function openEntry(){if(!LINES.length){toast('ยังโหลดข้อมูลไลน์ไม่ได้','warn');return;}if(!canRec()){toast('บทบาท '+(user.r||'-')+' ดูข้อมูลได้อย่างเดียว','warn',3000);return;}editId=null;mode='prod';draft=newDraft();sdraft=newStop();srvErr='';$('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
+function openEntry(){if(!LINES.length){toast('ยังโหลดข้อมูลไลน์ไม่ได้','warn');return;}if(!canRec()){toast('บทบาท '+(user.r||'-')+' ดูข้อมูลได้อย่างเดียว','warn',3000);return;}warm();editId=null;fixCid=null;mode='prod';draft=newDraft();sdraft=newStop();srvErr='';$('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
 function closeEntry(){$('#entry').classList.remove('open');editId=null;}
 function openEdit(r){if(!r||!canEdit(r))return;$$('.sheet').forEach(x=>x.remove());editId=r.id;mode='prod';srvErr='';
   draft={date:r.date,line:r.line,cell:r.cell||'',model:r.model,item:r.item,sh:r.sh,per:r.per||'Day',hrs:r.hrs,ct:r.ct,total:String(r.total),ng:String(r.ng||''),downs:(r.downs||[]).map(x=>({r:x.r,m:x.m}))};
   $('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
+/** เปิดรายการที่ส่งไม่สำเร็จมาแก้ (ข้อมูลยังอยู่ในคิวจนกว่าจะบันทึกใหม่หรือลบ) */
+function openFix(cid){const it=qGet().find(x=>x.cid===cid);if(!it||!it.record)return;const r=it.record;
+  editId=null;mode='prod';srvErr=it.err||'';sdraft=newStop();
+  draft={date:r.date,line:r.line,cell:r.cell||'',model:r.model,item:r.item,sh:r.sh,per:r.per||'Day',hrs:r.hrs,ct:r.ct,total:String(r.total),ng:String(r.ng||''),downs:(r.downs||[]).map(x=>({r:x.r,m:x.m}))};
+  fixCid=cid;warm();$('#form').scrollTop=0;drawForm();$('#entry').classList.add('open');}
 async function save(){
   const {r,c,ok,errs}=check();if(errs.length||ok.includes(false)||saving)return;
   const record={date:draft.date,line:draft.line,cell:draft.cell,model:draft.model,item:draft.item,sh:draft.sh,per:draft.per,hrs:r.hrs,ct:r.ct,total:r.total,ng:r.ng,downs:draft.downs.map(x=>({r:x.r,m:+x.m||0})).filter(x=>x.m>0)};
@@ -811,17 +843,12 @@ async function save(){
       saving=false;closeEntry();render(false);detail(sv);toast('แก้ไข '+id+' แล้ว');}
     catch(e){saving=false;srvErr=e.server?(/ไม่รู้จักคำสั่ง/.test(e.message)?'ระบบยังไม่รองรับการแก้ไข ต้องอัปเดต Code.gs ก่อน':e.message):'ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อแก้ไข';live();}
     return;}
-  try{
-    const sv=await api('saveRecord',{empId:user.id,record});
-    recs.push(sv);remember();saving=false;closeEntry();fl=record.line;tab='home';render(true);
-    toast(`บันทึก ${sv.id} แล้ว · OEE ${pc(c.O)}`);
-  }catch(e){
-    saving=false;
-    if(e.server){srvErr=e.message;live();}
-    else{const q=qGet();q.push({empId:user.id,record,at:Date.now()});qSet(q);remember();
-      closeEntry();fl=record.line;tab='home';netOk=false;render(true);
-      toast('ยังส่งไม่ได้ บันทึกไว้ในเครื่องแล้ว จะส่งให้อัตโนมัติ','warn',4000);}
-  }
+  // บันทึกลงคิวในเครื่องทันที แล้วส่งเบื้องหลัง (ไม่ต้องรอเซิร์ฟเวอร์)
+  const cid=newCid();
+  const q=qGet().filter(x=>!(fixCid&&x.cid===fixCid));q.push({kind:'rec',cid,empId:user.id,empName:user.n,record,at:Date.now()});qSet(q);fixCid=null;
+  remember();saving=false;mergePend();closeEntry();fl=record.line;tab='home';render(true);
+  toast(`บันทึกแล้ว · OEE ${pc(c.O)} · กำลังส่งเข้าระบบ`);
+  flush();
 }
 
 /* ---------- sheets & toast ---------- */
@@ -855,9 +882,9 @@ function detail(r){if(!r)return;const c=calc(r);const S=perOf(r.per);const t=tRe
   <div class="dsec"><h4>เครื่องหยุด ${c.down} นาที</h4>${dl.length?lossHTML(dl):'<div class="calc">ไม่มีเครื่องหยุด</div>'}</div>
 
 
-  <div class="dsec"><h4>สถานะ</h4><div class="calc">ตรวจสอบโดย: <b>${r.chk?esc(r.chk)+(r.chkAt?' · '+dtm(r.chkAt):''):'ยังไม่ตรวจ'}</b>${!r.chk&&!isSup()?' · รอ Supervisor ตรวจ':''}</div>
+  ${r.pend?`<div class="dsec"><h4>สถานะ</h4><div class="calc"><b>กำลังส่งเข้าระบบ…</b> บันทึกไว้ในเครื่องแล้ว จะได้เลขรายการเมื่อส่งเสร็จ</div></div>`:`<div class="dsec"><h4>สถานะ</h4><div class="calc">ตรวจสอบโดย: <b>${r.chk?esc(r.chk)+(r.chkAt?' · '+dtm(r.chkAt):''):'ยังไม่ตรวจ'}</b>${!r.chk&&!isSup()?' · รอ Supervisor ตรวจ':''}</div>
   ${!r.chk&&isSup()?`<button class="btn pri" data-chk="${esc(r.id)}" style="margin-top:10px">ยืนยันตรวจสอบ</button>`:''}
-  ${canEdit(r)?`<div class="cmp" style="margin-top:10px"><button class="btn" data-edit="${esc(r.id)}">แก้ไข</button><button class="btn red" data-del="${esc(r.id)}">ลบรายการ</button></div>`:r.chk&&canRec()?'<div class="calc" style="margin-top:6px">ตรวจสอบแล้ว ถ้าต้องแก้ให้ Supervisor เป็นคนแก้</div>':''}</div>
+  ${canEdit(r)?`<div class="cmp" style="margin-top:10px"><button class="btn" data-edit="${esc(r.id)}">แก้ไข</button><button class="btn red" data-del="${esc(r.id)}">ลบรายการ</button></div>`:r.chk&&canRec()?'<div class="calc" style="margin-top:6px">ตรวจสอบแล้ว ถ้าต้องแก้ให้ Supervisor เป็นคนแก้</div>':''}</div>`}
   <button class="btn" data-close style="margin-top:14px">ปิด</button>`);}
 function toast(t,kind,ms=2400){$$('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast'+(kind?' '+kind:'');
   e.innerHTML=kind?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17v.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>';
@@ -888,6 +915,9 @@ $('#scr').addEventListener('click',e=>{
   if(D.open){openEntry();return;}
   if(D.sync){loadRecs();flush();render(false);return;}
   if(D.flush){flush(true);return;}
+  if(D.qfix){openFix(D.qfix);return;}
+  if(D.qdel){const cid=D.qdel;sheet(`<h3 style="margin:0 0 6px;font-size:18px">ลบรายการที่ส่งไม่สำเร็จ?</h3><p class="calc" style="margin:0 0 14px">รายการนี้ยังไม่ได้อยู่ในระบบ ลบแล้วข้อมูลในเครื่องจะหายไป</p><button class="btn red" data-qdelyes="${esc(cid)}">ลบรายการ</button><button class="btn" data-close style="margin-top:8px">ยกเลิก</button>`);return;}
+  if(D.qdelyes){qSet(qGet().filter(x=>x.cid!==D.qdelyes));$$('.sheet').forEach(x=>x.remove());mergePend();render(false);toast('ลบรายการแล้ว');return;}
   if(D.fl){fl=D.fl;if(fl!=='ALL'&&!LB(fl))fl='ALL';if(fl!=='ALL'&&!LB(fl).hasCell)fc='ALL';render(false);return;}
   if(D.fc){fc=D.fc;render(false);return;}
   if(D.fs){fs=D.fs;render(false);return;}
@@ -956,7 +986,7 @@ function launchGo(){const O=$('#launch'),L=$('#login');{const m=$('#thc');if(m)m
   requestAnimationFrame(()=>L.classList.remove('intro'));
   setTimeout(()=>{L.classList.remove('introlg');O.remove();},reduce?0:620);}
 async function boot(){
-  {const cd=ls.get('oee_data',null);if(cd&&Array.isArray(cd.recs)&&!recs.length){recs=cd.recs;stops=cd.stops||[];lastSync=cd.at?new Date(cd.at):null;}}
+  {const cd=ls.get('oee_data',null);if(cd&&Array.isArray(cd.recs)&&!recs.length){recs=cd.recs.filter(r=>!r.pend);stops=cd.stops||[];lastSync=cd.at?new Date(cd.at):null;}mergePend();}
   ls.del('oee_user');   // รุ่นเก่าจำผู้ใช้อัตโนมัติ: ให้เข้าระบบใหม่ 1 ครั้งแล้วเลือกเองว่าจะให้จำหรือไม่
   const cached=ls.get('oee_cfg',null);
   if(cached&&!ready){applyConfig(cached);ready=true;}
