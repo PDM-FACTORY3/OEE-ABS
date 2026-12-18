@@ -4,12 +4,13 @@
  * - ไอคอนและฟอนต์: ใช้ตัวที่เก็บไว้ก่อน แล้วอัปเดตเบื้องหลัง
  * - คำขอไป Google Apps Script (ข้อมูล) ไม่เก็บ ส่งตรงเสมอ
  * เปลี่ยน VERSION ทุกครั้งที่อัปโหลดไฟล์ชุดใหม่ */
-const VERSION = 'oee-abs-v9';
+const VERSION = 'oee-abs-v10';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
+  // cache:'reload' = ดึงจากเซิร์ฟเวอร์จริง ไม่ใช้สำเนาเก่าในเบราว์เซอร์
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', e => {
@@ -28,7 +29,14 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (/script\.google(usercontent)?\.com$/.test(url.hostname)) return;   // ข้อมูลจริง ไม่ผ่าน cache
 
-  // หน้าแอป: เน็ตก่อน แล้วค่อย cache
+  // หน้าแอปและ manifest: เน็ตก่อน แล้วค่อย cache (ตอนติดตั้งจะได้ manifest ล่าสุดเสมอ)
+  const isManifest = url.origin === location.origin && /manifest\.json$/.test(url.pathname);
+  if (isManifest) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => {
+      const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res;
+    }).catch(() => caches.match(req)));
+    return;
+  }
   if (req.mode === 'navigate' || (url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname))) {
     e.respondWith(fetch(req).then(res => {
       const copy = res.clone();
